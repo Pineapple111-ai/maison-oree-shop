@@ -19,54 +19,58 @@ import { mockProducts } from "./products";
 export const collections: Collection[] = [
   { id: "col_new", slug: "new", kind: "system", title: "신상품", title_en: "NEW ARRIVALS", subtitle: "이번 주 새로 입고된 컬렉션", description: null, cover_image_url: null, rule: "new", starts_at: null, ends_at: null, is_active: true, display_order: 0 },
   { id: "col_best", slug: "best", kind: "system", title: "베스트", title_en: "BEST SELLERS", subtitle: "가장 많은 고객이 선택한 아이템", description: null, cover_image_url: null, rule: "best", starts_at: null, ends_at: null, is_active: true, display_order: 1 },
-  { id: "col_rec", slug: "recommended", kind: "system", title: "추천 상품", title_en: "EDITOR'S PICK", subtitle: "에디터가 고른 이번 시즌 필수 아이템", description: null, cover_image_url: null, rule: "recommended", starts_at: null, ends_at: null, is_active: true, display_order: 2 },
-  { id: "col_sale", slug: "sale", kind: "system", title: "세일", title_en: "SALE", subtitle: "시즌 오프 최대 50%", description: null, cover_image_url: null, rule: "sale", starts_at: null, ends_at: null, is_active: true, display_order: 3 },
+  { id: "col_rec", slug: "recommended", kind: "system", title: "추천 상품", title_en: "EDITOR'S PICK", subtitle: "에디터가 고른 데일리 필수 아이템", description: null, cover_image_url: null, rule: "recommended", starts_at: null, ends_at: null, is_active: true, display_order: 2 },
+  { id: "col_sale", slug: "sale", kind: "system", title: "세일", title_en: "SALE", subtitle: "최대 50% 특별가", description: null, cover_image_url: null, rule: "sale", starts_at: null, ends_at: null, is_active: true, display_order: 3 },
   { id: "col_unisex", slug: "unisex", kind: "system", title: "남녀공용", title_en: "UNISEX", subtitle: "성별 구분 없이 함께 입는 아이템", description: null, cover_image_url: null, rule: "unisex", starts_at: null, ends_at: null, is_active: true, display_order: 4 },
-  { id: "col_fw26", slug: "fw26-winter-edit", kind: "season", title: "2026 FW 윈터 에디트", title_en: "WINTER EDIT", subtitle: "캐시미어와 울, 겨울을 위한 레이어링", description: "따뜻한 소재와 차분한 컬러로 완성한 겨울 시즌 컬렉션입니다.", cover_image_url: "/images/site/season-1.webp", rule: "manual", starts_at: "2026-11-01T00:00:00.000Z", ends_at: null, is_active: true, display_order: 5 },
-  { id: "col_gift", slug: "holiday-gift", kind: "exhibition", title: "홀리데이 기프트", title_en: "HOLIDAY GIFT", subtitle: "소중한 사람을 위한 선물 제안", description: "지갑, 스카프, 주얼리 등 선물하기 좋은 아이템을 모았습니다.", cover_image_url: "/images/site/season-2.webp", rule: "manual", starts_at: "2026-12-01T00:00:00.000Z", ends_at: "2026-12-31T23:59:59.000Z", is_active: true, display_order: 6 },
-  { id: "col_leather", slug: "leather-goods", kind: "exhibition", title: "레더 굿즈 위크", title_en: "LEATHER GOODS", subtitle: "장인의 손끝에서 완성된 가죽 제품", description: "가방과 지갑, 벨트까지 가죽 제품 특별전.", cover_image_url: "/images/site/season-3.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 7 },
+  { id: "col_resort", slug: "resort-edit", kind: "exhibition", title: "리조트 에디트", title_en: "RESORT EDIT", subtitle: "린넨과 실크, 여행을 위한 가벼운 스타일", description: "휴양지와 도심 어디서나 어울리는 가볍고 산뜻한 아이템을 모았습니다.", cover_image_url: "/images/site/col-resort.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 5 },
+  { id: "col_pastel", slug: "soft-neutrals", kind: "exhibition", title: "소프트 뉴트럴", title_en: "SOFT NEUTRALS", subtitle: "아이보리와 베이지, 부드러운 톤의 데일리 룩", description: "계절에 상관없이 손이 가는 밝은 뉴트럴 컬러 아이템입니다.", cover_image_url: "/images/site/col-pastel.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 6 },
+  { id: "col_gift", slug: "gift-edit", kind: "exhibition", title: "기프트 에디트", title_en: "GIFT EDIT", subtitle: "소중한 사람을 위한 선물 제안", description: "지갑, 스카프, 주얼리 등 선물하기 좋은 아이템을 모았습니다.", cover_image_url: "/images/site/col-gift.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 7 },
+  { id: "col_bags", slug: "signature-bags", kind: "exhibition", title: "시그니처 백", title_en: "SIGNATURE BAGS", subtitle: "장인의 손끝에서 완성된 가죽 가방", description: "오래 들수록 멋이 깊어지는 카프스킨 가방 컬렉션.", cover_image_url: "/images/site/col-bags.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 8 },
 ];
 
 const { products } = mockProducts;
-const knitCoats = products.filter((p) => p.materials.some((m) => ["캐시미어", "울", "구스다운"].includes(m)));
+const RESORT_KEYS = ["린넨", "실크", "레더 샌들", "슬라이드", "뮬 슬리퍼", "스퀘어 선글라스", "에비에이터", "버뮤다 쇼츠", "스윔 쇼츠", "캔버스 토트", "볼캡"];
+const resort = products.filter((p) => p.tags.some((t) => RESORT_KEYS.includes(t)));
+const neutrals = products.filter((p) => /-(ivory|beige|white)-/.test(p.thumbnail_url) && !p.tags.some((t) => ["패딩", "코트", "니트"].includes(t)));
 const gifts = products.filter((p) => p.group === "accessories");
-const leather = products.filter((p) => (p.group === "bags" || p.group === "accessories") && p.materials.some((m) => m.includes("카프스킨")));
+const bags = products.filter((p) => p.group === "bags" && p.materials.some((m) => m.includes("카프스킨")));
 
 export const collectionProducts: CollectionProduct[] = [
-  ...knitCoats.map((p, i) => ({ collection_id: "col_fw26", product_id: p.id, display_order: i })),
+  ...resort.map((p, i) => ({ collection_id: "col_resort", product_id: p.id, display_order: i })),
+  ...neutrals.map((p, i) => ({ collection_id: "col_pastel", product_id: p.id, display_order: i })),
   ...gifts.map((p, i) => ({ collection_id: "col_gift", product_id: p.id, display_order: i })),
-  ...leather.map((p, i) => ({ collection_id: "col_leather", product_id: p.id, display_order: i })),
+  ...bags.map((p, i) => ({ collection_id: "col_bags", product_id: p.id, display_order: i })),
 ];
 
 /* ───────── 배너 ───────── */
 export const banners: Banner[] = [
   { id: "bn_notice_1", placement: "notice_bar", title: "신규 회원 첫 구매 10% 쿠폰 · 10만원 이상 무료배송", subtitle: null, eyebrow: null, cta_label: null, link_url: "/signup", image_url: null, mobile_image_url: null, theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 0 },
-  { id: "bn_notice_2", placement: "notice_bar", title: "홀리데이 기프트 기획전 진행 중", subtitle: null, eyebrow: null, cta_label: null, link_url: "/collections/holiday-gift", image_url: null, mobile_image_url: null, theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 1 },
-  { id: "bn_hero_1", placement: "hero", title: "The Winter Edit", subtitle: "캐시미어와 울로 완성하는 겨울의 레이어링", eyebrow: "2026 FALL / WINTER", cta_label: "컬렉션 보기", link_url: "/collections/fw26-winter-edit", image_url: "/images/site/hero-1.webp", mobile_image_url: "/images/site/hero-1-m.webp", theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 0 },
-  { id: "bn_hero_2", placement: "hero", title: "Holiday Gift Guide", subtitle: "마음을 전하는 가장 우아한 방법", eyebrow: "LIMITED EDITION", cta_label: "선물 고르기", link_url: "/collections/holiday-gift", image_url: "/images/site/hero-2.webp", mobile_image_url: "/images/site/hero-2-m.webp", theme: "light", starts_at: null, ends_at: null, is_active: true, display_order: 1 },
-  { id: "bn_hero_3", placement: "hero", title: "Leather Goods Week", subtitle: "장인의 공방에서 완성된 가죽 컬렉션", eyebrow: "EXHIBITION", cta_label: "기획전 보기", link_url: "/collections/leather-goods", image_url: "/images/site/hero-3.webp", mobile_image_url: "/images/site/hero-3-m.webp", theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 2 },
+  { id: "bn_notice_2", placement: "notice_bar", title: "리조트 에디트 · 기프트 에디트 기획전 진행 중", subtitle: null, eyebrow: null, cta_label: null, link_url: "/collections/resort-edit", image_url: null, mobile_image_url: null, theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 1 },
+  { id: "bn_hero_1", placement: "hero", title: "Modern Classics", subtitle: "계절을 타지 않는 클래식 피스", eyebrow: "TIMELESS ESSENTIALS", cta_label: "베스트 보기", link_url: "/collections/best", image_url: "/images/site/hero-1.webp", mobile_image_url: "/images/site/hero-1-m.webp", theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 1 },
+  { id: "bn_hero_2", placement: "hero", title: "Everyday Luxury", subtitle: "엄선한 프리미엄 브랜드를 한곳에서", eyebrow: "MAISON ORÉE", cta_label: "신상품 보기", link_url: "/collections/new", image_url: "/images/site/hero-2.webp", mobile_image_url: "/images/site/hero-2-m.webp", theme: "light", starts_at: null, ends_at: null, is_active: true, display_order: 0 },
+  { id: "bn_hero_3", placement: "hero", title: "Crafted Leather", subtitle: "장인의 공방에서 완성된 가방과 소품", eyebrow: "SIGNATURE BAGS", cta_label: "컬렉션 보기", link_url: "/collections/signature-bags", image_url: "/images/site/hero-3.webp", mobile_image_url: "/images/site/hero-3-m.webp", theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 2 },
 ];
 
 /* ───────── 메인 섹션 (순서·노출을 데이터로 제어) ───────── */
 export const homepageSections: HomepageSection[] = [
   { id: "hs_hero", type: "hero", title: null, title_en: null, subtitle: null, source: null, limit: 5, view_all_url: null, is_active: true, display_order: 1 },
   { id: "hs_cats", type: "category_shortcuts", title: "카테고리", title_en: "SHOP BY CATEGORY", subtitle: null, source: null, limit: 8, view_all_url: null, is_active: true, display_order: 2 },
-  { id: "hs_brands", type: "popular_brands", title: "인기 브랜드", title_en: "POPULAR BRANDS", subtitle: null, source: null, limit: 12, view_all_url: "/brands", is_active: true, display_order: 3 },
+  { id: "hs_brands", type: "popular_brands", title: "인기 브랜드", title_en: "POPULAR BRANDS", subtitle: null, source: null, limit: 12, view_all_url: "/brands", is_active: true, display_order: 5 },
   { id: "hs_new", type: "product_carousel", title: "신상품", title_en: "NEW ARRIVALS", subtitle: "이번 주 새로 입고된 아이템", source: { kind: "collection", slug: "new" }, limit: 12, view_all_url: "/collections/new", is_active: true, display_order: 4 },
-  { id: "hs_best", type: "product_grid", title: "인기 상품", title_en: "BEST SELLERS", subtitle: "지금 가장 많이 찾는 아이템", source: { kind: "collection", slug: "best" }, limit: 10, view_all_url: "/collections/best", is_active: true, display_order: 5 },
-  { id: "hs_men", type: "product_carousel", title: "남성 컬렉션", title_en: "MEN", subtitle: null, source: { kind: "query", gender: "men", sort: "popular" }, limit: 12, view_all_url: "/category/men", is_active: true, display_order: 6 },
-  { id: "hs_women", type: "product_carousel", title: "여성 컬렉션", title_en: "WOMEN", subtitle: null, source: { kind: "query", gender: "women", sort: "popular" }, limit: 12, view_all_url: "/category/women", is_active: true, display_order: 7 },
-  { id: "hs_bags", type: "product_carousel", title: "가방 컬렉션", title_en: "BAGS", subtitle: null, source: { kind: "query", group: "bags", sort: "recommended" }, limit: 12, view_all_url: "/shop/bags", is_active: true, display_order: 8 },
-  { id: "hs_shoes", type: "product_carousel", title: "신발 컬렉션", title_en: "SHOES", subtitle: null, source: { kind: "query", group: "shoes", sort: "recommended" }, limit: 12, view_all_url: "/shop/shoes", is_active: true, display_order: 9 },
-  { id: "hs_rec", type: "product_grid", title: "추천 상품", title_en: "EDITOR'S PICK", subtitle: null, source: { kind: "collection", slug: "recommended" }, limit: 10, view_all_url: "/collections/recommended", is_active: true, display_order: 10 },
-  { id: "hs_season", type: "editorial", title: "시즌 기획전", title_en: "EXHIBITIONS", subtitle: null, source: null, limit: 3, view_all_url: null, is_active: true, display_order: 11 },
+  { id: "hs_best", type: "product_grid", title: "인기 상품", title_en: "BEST SELLERS", subtitle: "지금 가장 많이 찾는 아이템", source: { kind: "collection", slug: "best" }, limit: 10, view_all_url: "/collections/best", is_active: true, display_order: 6 },
+  { id: "hs_men", type: "product_carousel", title: "남성 컬렉션", title_en: "MEN", subtitle: null, source: { kind: "query", gender: "men", sort: "popular" }, limit: 12, view_all_url: "/category/men", is_active: true, display_order: 7 },
+  { id: "hs_women", type: "product_carousel", title: "여성 컬렉션", title_en: "WOMEN", subtitle: null, source: { kind: "query", gender: "women", sort: "popular" }, limit: 12, view_all_url: "/category/women", is_active: true, display_order: 8 },
+  { id: "hs_bags", type: "product_carousel", title: "가방 컬렉션", title_en: "BAGS", subtitle: null, source: { kind: "query", group: "bags", sort: "recommended" }, limit: 12, view_all_url: "/shop/bags", is_active: true, display_order: 9 },
+  { id: "hs_shoes", type: "product_carousel", title: "신발 컬렉션", title_en: "SHOES", subtitle: null, source: { kind: "query", group: "shoes", sort: "recommended" }, limit: 12, view_all_url: "/shop/shoes", is_active: true, display_order: 10 },
+  { id: "hs_rec", type: "product_grid", title: "추천 상품", title_en: "EDITOR'S PICK", subtitle: null, source: { kind: "collection", slug: "recommended" }, limit: 10, view_all_url: "/collections/recommended", is_active: true, display_order: 11 },
+  { id: "hs_season", type: "editorial", title: "기획전", title_en: "EXHIBITIONS", subtitle: null, source: null, limit: 4, view_all_url: null, is_active: true, display_order: 3 },
   { id: "hs_recent", type: "recently_viewed", title: "최근 본 상품", title_en: "RECENTLY VIEWED", subtitle: null, source: null, limit: 10, view_all_url: "/recent", is_active: true, display_order: 12 },
 ];
 
 /* ───────── 고객센터 ───────── */
 export const notices: Notice[] = [
   { id: "1", title: "[안내] 연말 배송 일정 안내", body: "12월 24일(목) 오후 2시 이전 결제 완료 건까지 당일 출고됩니다.\n12월 25일은 휴무로 출고가 진행되지 않습니다.\n\n※ 본 공지는 개발용 예시입니다.", is_pinned: true, created_at: "2026-12-15T09:00:00.000Z" },
-  { id: "2", title: "[이벤트] 홀리데이 기프트 기획전 오픈", body: "선물하기 좋은 액세서리를 모은 홀리데이 기프트 기획전이 오픈했습니다.", is_pinned: true, created_at: "2026-12-01T09:00:00.000Z" },
+  { id: "2", title: "[이벤트] 리조트 에디트 · 기프트 에디트 오픈", body: "가벼운 리조트 스타일과 선물하기 좋은 액세서리를 모은 기획전이 오픈했습니다.", is_pinned: true, created_at: "2026-12-01T09:00:00.000Z" },
   { id: "3", title: "개인정보처리방침 개정 안내", body: "개인정보처리방침이 2026년 11월 1일자로 개정되었습니다.", is_pinned: false, created_at: "2026-10-25T09:00:00.000Z" },
   { id: "4", title: "고객센터 운영시간 변경 안내", body: "고객센터 운영시간이 평일 10:00 – 18:00 으로 변경됩니다.", is_pinned: false, created_at: "2026-09-02T09:00:00.000Z" },
   { id: "5", title: "회원 등급 혜택 개편 안내", body: "회원 등급별 적립률과 쿠폰 혜택이 개편되었습니다.", is_pinned: false, created_at: "2026-07-14T09:00:00.000Z" },

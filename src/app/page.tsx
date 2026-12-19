@@ -102,16 +102,16 @@ async function renderSection(s: HomepageSection) {
             <p className="section-title">{s.title_en}</p>
             <h2 className="mt-2 text-[13px] text-warmgrey">{s.title}</h2>
           </div>
-          <ul className="grid gap-8 md:grid-cols-3 md:gap-5">
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-8 md:gap-5 lg:grid-cols-4">
             {cols.map((c) => (
               <li key={c.id}>
                 <Link href={`/collections/${c.slug}`} className="group block">
                   <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
-                    {c.cover_image_url && <Image src={c.cover_image_url} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" />}
+                    {c.cover_image_url && <Image src={c.cover_image_url} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" />}
                   </div>
                   <p className="mt-4 font-display text-[13px] tracking-[0.2em] text-warmgrey">{c.title_en}</p>
-                  <h3 className="mt-1 text-lg font-medium">{c.title}</h3>
-                  {c.subtitle && <p className="mt-1 text-sm text-charcoal">{c.subtitle}</p>}
+                  <h3 className="mt-1 text-base font-medium md:text-lg">{c.title}</h3>
+                  {c.subtitle && <p className="mt-1 text-[13px] text-charcoal md:text-sm">{c.subtitle}</p>}
                 </Link>
               </li>
             ))}

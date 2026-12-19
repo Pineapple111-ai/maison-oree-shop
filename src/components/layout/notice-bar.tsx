@@ -13,7 +13,7 @@ export function NoticeBar({ items }: { items: { title: string; href: string | nu
   if (!items.length) return null;
   const item = items[i];
   return (
-    <div className="bg-ink text-white">
+    <div className="border-b border-line bg-ivory-deep text-charcoal">
       <div className="container-x flex h-9 items-center justify-center text-center text-xs tracking-wide" aria-live="polite">
         {item.href ? <Link href={item.href} className="truncate hover:underline">{item.title}</Link> : <span className="truncate">{item.title}</span>}
       </div>
