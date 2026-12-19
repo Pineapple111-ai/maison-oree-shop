@@ -1,0 +1,9 @@
+# Netlify 배포 설정 — Next.js 런타임(어댑터)은 Netlify가 자동 적용합니다.
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  DATA_SOURCE = "mock"
+  # NEXT_PUBLIC_SITE_URL 은 Netlify 사이트 설정 > Environment variables 에서 실제 주소로 지정

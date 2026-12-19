@@ -1,6 +1,6 @@
 # MAISON ORÉE — 프리미엄 패션 편집숍 (프론트엔드)
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn 스타일 컴포넌트(Radix) · Zustand · pnpm
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn 스타일 컴포넌트(Radix) · Zustand · pnpm · Netlify 배포 (`netlify.toml`)
 
 설계 문서(레퍼런스 분석, 사이트맵, 폴더 구조, 디자인 시스템, 데이터 모델, 단계별 계획): **[docs/PLAN.md](docs/PLAN.md)**
 
@@ -35,3 +35,9 @@ pnpm images       # 샘플 이미지 재생성 (scripts/generate-images.ts)
 | 주소 검색, 배송 조회 | 수동 입력 | 우편번호·택배 API |
 
 브랜드·상품·이미지는 모두 가상/자체 제작 샘플입니다. 실제 운영 시 사용 권한이 확보된 리소스로 교체하세요.
+
+## Netlify 배포
+
+1. Netlify → Add new project → Import from GitHub → 이 저장소 선택 (빌드 설정은 `netlify.toml`이 자동 적용)
+2. Environment variables 에 `NEXT_PUBLIC_SITE_URL` = 실제 주소 추가
+3. 새 프로젝트는 Production visibility 를 Public 으로 변경
