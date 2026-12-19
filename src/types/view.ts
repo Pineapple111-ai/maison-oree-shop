@@ -37,7 +37,7 @@ export interface ProductSummary {
   rating_avg: number;
 }
 
-export type ProductBadge = "NEW" | "BEST" | "SALE" | "SOLD OUT";
+export type ProductBadge = "SAMPLE" | "NEW" | "BEST" | "SALE" | "SOLD OUT";
 
 export interface ProductDetail extends Product {
   brand: Brand;

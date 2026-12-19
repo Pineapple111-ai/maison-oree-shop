@@ -6,6 +6,7 @@ import { Price } from "./price";
 import { WishButton } from "./wish-button";
 
 const BADGE_STYLE: Record<string, string> = {
+  SAMPLE: "bg-warmgrey text-white",
   NEW: "bg-white text-ink",
   BEST: "bg-ink text-white",
   SALE: "bg-sale text-white",

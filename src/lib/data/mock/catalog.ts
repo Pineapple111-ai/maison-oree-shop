@@ -125,6 +125,7 @@ function toSummary(p: Product): ProductSummary {
   const rate = discountRate(p);
   const soldOut = !facts.inStock;
   const badges: ProductSummary["badges"] = [];
+  if (p.is_sample) badges.push("SAMPLE");
   if (soldOut) badges.push("SOLD OUT");
   if (p.is_new) badges.push("NEW");
   if (p.is_best) badges.push("BEST");
@@ -387,7 +388,7 @@ export const mockCatalogRepository: CatalogRepository = {
   },
 
   async listProductSlugs(page, pageSize) {
-    const list = products.filter((p) => p.status !== "hidden");
+    const list = products.filter((p) => p.status !== "hidden" && !p.is_sample);
     return {
       items: list.slice((page - 1) * pageSize, page * pageSize).map((p) => ({ slug: p.slug, updated_at: p.updated_at })),
       total: list.length, page, pageSize, totalPages: Math.ceil(list.length / pageSize),

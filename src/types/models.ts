@@ -73,6 +73,8 @@ export interface Product {
   is_new: boolean;
   is_best: boolean;
   is_recommended: boolean;
+  /** 개발용 샘플 상품 여부 (실제 상품 등록 전까지 true, 검색엔진 노출 제외) */
+  is_sample: boolean;
   /** 집계 값 (DB에서는 뷰/트리거로 관리) */
   review_count: number;
   rating_avg: number;

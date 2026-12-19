@@ -131,7 +131,7 @@ function generate(): MockProductBundle {
     }
 
     const id = `prd_${String(i + 1).padStart(4, "0")}`;
-    const name = `${prefixKo} ${materials[0] === "코튼" || materials[0] === "레더" ? "" : materials[0] + " "}${nounKo}`.replace(/\s+/g, " ").trim();
+    const name = `[샘플] ${prefixKo} ${materials[0] === "코튼" || materials[0] === "레더" ? "" : materials[0] + " "}${nounKo}`.replace(/\s+/g, " ").trim();
     const name_en = `${prefixEn} ${nounEn}`;
     let slug = slugify(`${brand.name}-${name_en}`);
     if (usedSlugs.has(slug)) slug = `${slug}-${i + 1}`;
@@ -167,8 +167,8 @@ function generate(): MockProductBundle {
       thumbnail_url: `/images/p/${meta.shape}-${colors[0]}-a.webp`,
       hover_image_url: `/images/p/${meta.shape}-${colors[0]}-b.webp`,
       description:
-        `${brand.name_ko}의 ${nounKo}입니다. ${materials.join("·")} 소재를 사용해 가볍고 견고하며, ` +
-        `군더더기 없는 디자인으로 다양한 스타일에 자연스럽게 어울립니다. 장기간 착용에도 형태가 쉽게 변하지 않도록 마감했습니다.`,
+        `※ 화면 구성 확인용 샘플 상품입니다. 실제 판매 상품이 아니며 상품명·가격·이미지는 모두 예시입니다.\n\n` +
+        `${nounKo} · ${materials.join("·")} 소재 (예시)`,
       materials,
       care: materials.some((m) => ["캐시미어", "울", "실크"].includes(m)) ? "드라이클리닝 권장" : "부드러운 천으로 오염을 닦아 보관",
       tags: [cat.name, nounKo, ...materials],
@@ -176,6 +176,7 @@ function generate(): MockProductBundle {
       is_new: daysAgo <= 30,
       is_best: sales > 2200,
       is_recommended: chance(0.15),
+      is_sample: true,
       review_count: reviewCount,
       rating_avg: reviewCount ? Math.round((3.8 + rand() * 1.2) * 10) / 10 : 0,
       sales_count: sales,

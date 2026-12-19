@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: p.description.slice(0, 120),
     alternates: { canonical: `/products/${p.slug}` },
+    // 샘플 상품은 검색엔진에 노출하지 않음
+    ...(p.is_sample ? { robots: { index: false, follow: false } } : {}),
     openGraph: { title, images: [{ url: p.thumbnail_url, width: 800, height: 1000 }] },
   };
 }
@@ -55,6 +57,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
+      {!p.is_sample && (
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -74,10 +77,16 @@ export default async function ProductPage({ params }: Props) {
           ...(p.review_count > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating_avg, reviewCount: p.review_count } } : {}),
         }}
       />
+      )}
       <div className="container-x pt-4 pb-10 md:pt-6">
         <div className="mb-4 hidden md:block">
           <Breadcrumbs items={[...p.breadcrumbs.map((c) => ({ label: c.name, href: `/category/${c.path}` })), { label: p.name }]} />
         </div>
+        {p.is_sample && (
+          <p className="mb-4 border border-line bg-ivory px-4 py-3 text-[13px] text-charcoal">
+            화면 구성 확인용 <b className="font-semibold text-ink">샘플 상품</b>입니다. 실제 판매 상품이 아니며 상품명·가격·이미지는 예시입니다.
+          </p>
+        )}
         <ProductView product={p} shipping={settings.shipping} />
       </div>
 

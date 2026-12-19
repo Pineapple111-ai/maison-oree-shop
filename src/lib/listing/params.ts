@@ -4,7 +4,7 @@ import { PAGE_SIZE, SORT_OPTIONS } from "@/lib/constants";
 
 /**
  * URL 쿼리 ↔ ProductQuery 변환 (서버·클라이언트 공용)
- * 예) ?gender=women&group=bags&brand=vauclair,noctem&color=black&price_min=500000&sort=price_asc&page=2
+ * 예) ?gender=women&group=bags&brand=chanel,prada&color=black&price_min=500000&sort=price_asc&page=2
  */
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
