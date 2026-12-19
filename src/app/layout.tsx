@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `${s.site_name} | 프리미엄 패션 편집숍`, template: `%s | ${s.site_name}` },
     description: `${s.site_name_ko} — 엄선된 프리미엄 브랜드의 의류, 가방, 신발, 액세서리를 만나보세요.`,
     applicationName: s.site_name,
-    openGraph: { type: "website", siteName: s.site_name, locale: "ko_KR", images: [{ url: "/images/og-default.jpg", width: 1200, height: 630 }] },
+    openGraph: { type: "website", siteName: s.site_name, locale: "ko_KR", images: [{ url: "/images/site/og.jpg", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image" },
     alternates: { canonical: "/" },
     formatDetection: { telephone: false },

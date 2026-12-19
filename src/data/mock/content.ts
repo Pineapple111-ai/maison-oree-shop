@@ -22,9 +22,9 @@ export const collections: Collection[] = [
   { id: "col_rec", slug: "recommended", kind: "system", title: "추천 상품", title_en: "EDITOR'S PICK", subtitle: "에디터가 고른 이번 시즌 필수 아이템", description: null, cover_image_url: null, rule: "recommended", starts_at: null, ends_at: null, is_active: true, display_order: 2 },
   { id: "col_sale", slug: "sale", kind: "system", title: "세일", title_en: "SALE", subtitle: "시즌 오프 최대 50%", description: null, cover_image_url: null, rule: "sale", starts_at: null, ends_at: null, is_active: true, display_order: 3 },
   { id: "col_unisex", slug: "unisex", kind: "system", title: "남녀공용", title_en: "UNISEX", subtitle: "성별 구분 없이 함께 입는 아이템", description: null, cover_image_url: null, rule: "unisex", starts_at: null, ends_at: null, is_active: true, display_order: 4 },
-  { id: "col_fw26", slug: "fw26-winter-edit", kind: "season", title: "2026 FW 윈터 에디트", title_en: "WINTER EDIT", subtitle: "캐시미어와 울, 겨울을 위한 레이어링", description: "따뜻한 소재와 차분한 컬러로 완성한 겨울 시즌 컬렉션입니다.", cover_image_url: "/images/banner/season-1.webp", rule: "manual", starts_at: "2026-11-01T00:00:00.000Z", ends_at: null, is_active: true, display_order: 5 },
-  { id: "col_gift", slug: "holiday-gift", kind: "exhibition", title: "홀리데이 기프트", title_en: "HOLIDAY GIFT", subtitle: "소중한 사람을 위한 선물 제안", description: "지갑, 스카프, 주얼리 등 선물하기 좋은 아이템을 모았습니다.", cover_image_url: "/images/banner/season-2.webp", rule: "manual", starts_at: "2026-12-01T00:00:00.000Z", ends_at: "2026-12-31T23:59:59.000Z", is_active: true, display_order: 6 },
-  { id: "col_leather", slug: "leather-goods", kind: "exhibition", title: "레더 굿즈 위크", title_en: "LEATHER GOODS", subtitle: "장인의 손끝에서 완성된 가죽 제품", description: "가방과 지갑, 벨트까지 가죽 제품 특별전.", cover_image_url: "/images/banner/season-3.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 7 },
+  { id: "col_fw26", slug: "fw26-winter-edit", kind: "season", title: "2026 FW 윈터 에디트", title_en: "WINTER EDIT", subtitle: "캐시미어와 울, 겨울을 위한 레이어링", description: "따뜻한 소재와 차분한 컬러로 완성한 겨울 시즌 컬렉션입니다.", cover_image_url: "/images/site/season-1.webp", rule: "manual", starts_at: "2026-11-01T00:00:00.000Z", ends_at: null, is_active: true, display_order: 5 },
+  { id: "col_gift", slug: "holiday-gift", kind: "exhibition", title: "홀리데이 기프트", title_en: "HOLIDAY GIFT", subtitle: "소중한 사람을 위한 선물 제안", description: "지갑, 스카프, 주얼리 등 선물하기 좋은 아이템을 모았습니다.", cover_image_url: "/images/site/season-2.webp", rule: "manual", starts_at: "2026-12-01T00:00:00.000Z", ends_at: "2026-12-31T23:59:59.000Z", is_active: true, display_order: 6 },
+  { id: "col_leather", slug: "leather-goods", kind: "exhibition", title: "레더 굿즈 위크", title_en: "LEATHER GOODS", subtitle: "장인의 손끝에서 완성된 가죽 제품", description: "가방과 지갑, 벨트까지 가죽 제품 특별전.", cover_image_url: "/images/site/season-3.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 7 },
 ];
 
 const { products } = mockProducts;
@@ -42,9 +42,9 @@ export const collectionProducts: CollectionProduct[] = [
 export const banners: Banner[] = [
   { id: "bn_notice_1", placement: "notice_bar", title: "신규 회원 첫 구매 10% 쿠폰 · 10만원 이상 무료배송", subtitle: null, eyebrow: null, cta_label: null, link_url: "/signup", image_url: null, mobile_image_url: null, theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 0 },
   { id: "bn_notice_2", placement: "notice_bar", title: "홀리데이 기프트 기획전 진행 중", subtitle: null, eyebrow: null, cta_label: null, link_url: "/collections/holiday-gift", image_url: null, mobile_image_url: null, theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 1 },
-  { id: "bn_hero_1", placement: "hero", title: "The Winter Edit", subtitle: "캐시미어와 울로 완성하는 겨울의 레이어링", eyebrow: "2026 FALL / WINTER", cta_label: "컬렉션 보기", link_url: "/collections/fw26-winter-edit", image_url: "/images/banner/hero-1.webp", mobile_image_url: "/images/banner/hero-1-m.webp", theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 0 },
-  { id: "bn_hero_2", placement: "hero", title: "Holiday Gift Guide", subtitle: "마음을 전하는 가장 우아한 방법", eyebrow: "LIMITED EDITION", cta_label: "선물 고르기", link_url: "/collections/holiday-gift", image_url: "/images/banner/hero-2.webp", mobile_image_url: "/images/banner/hero-2-m.webp", theme: "light", starts_at: null, ends_at: null, is_active: true, display_order: 1 },
-  { id: "bn_hero_3", placement: "hero", title: "Leather Goods Week", subtitle: "장인의 공방에서 완성된 가죽 컬렉션", eyebrow: "EXHIBITION", cta_label: "기획전 보기", link_url: "/collections/leather-goods", image_url: "/images/banner/hero-3.webp", mobile_image_url: "/images/banner/hero-3-m.webp", theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 2 },
+  { id: "bn_hero_1", placement: "hero", title: "The Winter Edit", subtitle: "캐시미어와 울로 완성하는 겨울의 레이어링", eyebrow: "2026 FALL / WINTER", cta_label: "컬렉션 보기", link_url: "/collections/fw26-winter-edit", image_url: "/images/site/hero-1.webp", mobile_image_url: "/images/site/hero-1-m.webp", theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 0 },
+  { id: "bn_hero_2", placement: "hero", title: "Holiday Gift Guide", subtitle: "마음을 전하는 가장 우아한 방법", eyebrow: "LIMITED EDITION", cta_label: "선물 고르기", link_url: "/collections/holiday-gift", image_url: "/images/site/hero-2.webp", mobile_image_url: "/images/site/hero-2-m.webp", theme: "light", starts_at: null, ends_at: null, is_active: true, display_order: 1 },
+  { id: "bn_hero_3", placement: "hero", title: "Leather Goods Week", subtitle: "장인의 공방에서 완성된 가죽 컬렉션", eyebrow: "EXHIBITION", cta_label: "기획전 보기", link_url: "/collections/leather-goods", image_url: "/images/site/hero-3.webp", mobile_image_url: "/images/site/hero-3-m.webp", theme: "dark", starts_at: null, ends_at: null, is_active: true, display_order: 2 },
 ];
 
 /* ───────── 메인 섹션 (순서·노출을 데이터로 제어) ───────── */
@@ -178,12 +178,12 @@ export const popularKeywords = ["캐시미어 코트", "숄더백", "로퍼", "�
 
 /** 메인 카테고리 바로가기 (관리자에서 편집 가능하도록 데이터로 분리) */
 export const categoryShortcuts = [
-  { label: "남성", label_en: "MEN", href: "/category/men", image_url: "/images/cat/men.webp" },
-  { label: "여성", label_en: "WOMEN", href: "/category/women", image_url: "/images/cat/women.webp" },
-  { label: "의류", label_en: "CLOTHING", href: "/shop/clothing", image_url: "/images/cat/clothing.webp" },
-  { label: "가방", label_en: "BAGS", href: "/shop/bags", image_url: "/images/cat/bags.webp" },
-  { label: "신발", label_en: "SHOES", href: "/shop/shoes", image_url: "/images/cat/shoes.webp" },
-  { label: "액세서리", label_en: "ACCESSORIES", href: "/shop/accessories", image_url: "/images/cat/accessories.webp" },
-  { label: "신상품", label_en: "NEW", href: "/collections/new", image_url: "/images/cat/new.webp" },
-  { label: "세일", label_en: "SALE", href: "/collections/sale", image_url: "/images/cat/sale.webp" },
+  { label: "남성", label_en: "MEN", href: "/category/men", image_url: "/images/site/cat-men.webp" },
+  { label: "여성", label_en: "WOMEN", href: "/category/women", image_url: "/images/site/cat-women.webp" },
+  { label: "의류", label_en: "CLOTHING", href: "/shop/clothing", image_url: "/images/site/cat-clothing.webp" },
+  { label: "가방", label_en: "BAGS", href: "/shop/bags", image_url: "/images/site/cat-bags.webp" },
+  { label: "신발", label_en: "SHOES", href: "/shop/shoes", image_url: "/images/site/cat-shoes.webp" },
+  { label: "액세서리", label_en: "ACCESSORIES", href: "/shop/accessories", image_url: "/images/site/cat-accessories.webp" },
+  { label: "신상품", label_en: "NEW", href: "/collections/new", image_url: "/images/site/cat-new.webp" },
+  { label: "세일", label_en: "SALE", href: "/collections/sale", image_url: "/images/site/cat-sale.webp" },
 ];

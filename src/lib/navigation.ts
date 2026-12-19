@@ -45,7 +45,7 @@ export async function getNavigation(): Promise<NavigationData> {
       href: `/category/${g.path}`,
       links: g.children.map((l) => ({ label: l.name, href: `/category/${l.path}` })),
     })),
-    feature: { image: `/images/cat/${root.slug}.webp`, title: `${root.name} 신상품`, href: `/collections/new?gender=${root.slug}` },
+    feature: { image: `/images/site/cat-${root.slug}.webp`, title: `${root.name} 신상품`, href: `/collections/new?gender=${root.slug}` },
   }));
 
   const groupItems: NavItem[] = PRODUCT_GROUPS.map((group) => ({
@@ -61,7 +61,7 @@ export async function getNavigation(): Promise<NavigationData> {
           links: g.children.map((l) => ({ label: l.name, href: `/category/${l.path}` })),
         })),
     ),
-    feature: { image: `/images/cat/${group}.webp`, title: `${GROUP_LABELS[group].ko} 전체보기`, href: `/shop/${group}` },
+    feature: { image: `/images/site/cat-${group}.webp`, title: `${GROUP_LABELS[group].ko} 전체보기`, href: `/shop/${group}` },
   }));
 
   const popular = brands.filter((b) => b.is_popular).sort((a, b) => b.product_count - a.product_count);

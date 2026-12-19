@@ -1,8 +1,7 @@
 /**
  * 자체 제작 샘플 이미지 생성기 (저작권 걱정 없는 일러스트).
- * 실행: pnpm images   (= pnpm dlx tsx scripts/generate-images.ts)
+ * 실행: pnpm images  — 상품 샘플 이미지만 생성 (고정 이미지는 public/images/site/ 의 사진 사용)
  * - 상품: public/images/p/{shape}-{color}-{a|b|c}.webp  (Mock 상품이 실제로 쓰는 조합만 생성)
- * - 배너/기획전/브랜드/카테고리/OG 이미지
  * 실제 운영 시에는 Supabase Storage 또는 Cloudflare R2 에 올린 촬영 이미지로 대체합니다.
  */
 import fs from "node:fs";
@@ -113,14 +112,6 @@ async function writeWebp(svg: string, file: string, quality = 78) {
   await sharp(Buffer.from(svg)).webp({ quality }).toFile(file);
 }
 
-/* ───────── 배너 / 편집 이미지 ───────── */
-function compose(W: number, H: number, bg: string, items: { shape: string; color: string; x: number; y: number; s: number; r?: number }[], extra = "") {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <rect width="100%" height="100%" fill="${bg}"/>${extra}
-  ${items.map((it) => shapeSvg(SHAPES[it.shape], COLORS[it.color].swatch, `translate(${it.x} ${it.y}) rotate(${it.r ?? 0} 200 200) scale(${it.s})`)).join("")}
-  </svg>`;
-}
-
 async function main() {
   // 1) 상품 이미지
   const combos = new Set<string>();
@@ -138,47 +129,7 @@ async function main() {
   }
   console.log(`products: ${combos.size} combos, ${n} files written`);
 
-  // 2) 메인 배너 (PC 1920x900, 모바일 900x1200) — 텍스트는 HTML 로 올림
-  const heroes = [
-    { bg: "#2B2925", items: [{ shape: "coat", color: "camel", x: 1060, y: 40, s: 2.1 }, { shape: "scarf", color: "ivory", x: 1460, y: 220, s: 1.4, r: 8 }], mItems: [{ shape: "coat", color: "camel", x: 250, y: 60, s: 1.15 }] },
-    { bg: "#EDE7DC", items: [{ shape: "handbag", color: "burgundy", x: 1000, y: 180, s: 1.7 }, { shape: "necklace", color: "gold", x: 1440, y: 260, s: 1.1 }, { shape: "cardholder", color: "black", x: 1380, y: 520, s: 0.9, r: -10 }], mItems: [{ shape: "handbag", color: "burgundy", x: 230, y: 60, s: 1.1 }] },
-    { bg: "#3A3631", items: [{ shape: "tote", color: "brown", x: 980, y: 140, s: 1.8 }, { shape: "wallet", color: "black", x: 1420, y: 420, s: 1.1, r: -8 }, { shape: "belt", color: "camel", x: 1300, y: 140, s: 1.0, r: 18 }], mItems: [{ shape: "tote", color: "brown", x: 230, y: 40, s: 1.1 }] },
-  ];
-  for (const [i, h] of heroes.entries()) {
-    await writeWebp(compose(1920, 900, h.bg, h.items), path.join(OUT, "banner", `hero-${i + 1}.webp`), 82);
-    await writeWebp(compose(900, 1200, h.bg, h.mItems), path.join(OUT, "banner", `hero-${i + 1}-m.webp`), 82);
-  }
-
-  // 3) 시즌/기획전 커버 (4:5)
-  const seasons = [
-    { bg: "#D9D0C1", items: [{ shape: "knit", color: "charcoal", x: 120, y: 200, s: 1.9 }] },
-    { bg: "#EFE9DE", items: [{ shape: "scarf", color: "burgundy", x: 120, y: 180, s: 1.6 }, { shape: "ring", color: "gold", x: 600, y: 900, s: 0.6 }] },
-    { bg: "#CBBFAE", items: [{ shape: "briefcase", color: "brown", x: 120, y: 260, s: 1.9 }] },
-  ];
-  for (const [i, s] of seasons.entries()) await writeWebp(compose(1200, 1500, s.bg, s.items), path.join(OUT, "banner", `season-${i + 1}.webp`), 80);
-
-  // 4) 브랜드 커버 (2:1, 톤만 다른 추상 패턴)
-  const tones = ["#2E2B27", "#EAE4D9", "#4A4540", "#D8CEBF", "#1F1E1C", "#BFB4A3"];
-  for (const [i, t] of tones.entries()) {
-    const lines = Array.from({ length: 12 }, (_, k) => `<line x1="${k * 110}" y1="0" x2="${k * 110 - 300}" y2="600" stroke="${luminance(t) > 0.5 ? "#00000010" : "#FFFFFF10"}" stroke-width="1"/>`).join("");
-    await writeWebp(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600"><rect width="100%" height="100%" fill="${t}"/>${lines}</svg>`, path.join(OUT, "brand", `cover-${i + 1}.webp`), 80);
-  }
-
-  // 5) 카테고리 바로가기 (1:1)
-  const cats: [string, string, string, string][] = [
-    ["men", "jacket", "navy", "#E6E0D5"], ["women", "dress", "black", "#EDE7DD"], ["clothing", "knit", "beige", "#F0EBE2"],
-    ["bags", "shoulder", "camel", "#E9E3D8"], ["shoes", "loafer", "black", "#EEE8DE"], ["accessories", "sunglasses", "black", "#E7E1D6"],
-    ["new", "coat", "charcoal", "#ECE6DB"], ["sale", "tote", "burgundy", "#E9E2D6"],
-  ];
-  for (const [key, shape, color, bg] of cats) await writeWebp(compose(600, 600, bg, [{ shape, color, x: 60, y: 60, s: 1.2 }]), path.join(OUT, "cat", `${key}.webp`), 80);
-
-  // 6) OG 기본 이미지 (1200x630, JPEG)
-  const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="100%" height="100%" fill="#111111"/>
-    <text x="600" y="320" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="88" letter-spacing="14" fill="#F7F4EE">MAISON ORÉE</text>
-    <line x1="540" y1="370" x2="660" y2="370" stroke="#B49A6A" stroke-width="2"/>
-    <text x="600" y="420" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="6" fill="#B49A6A">CURATED LUXURY</text></svg>`;
-  await sharp(Buffer.from(og)).jpeg({ quality: 85 }).toFile(path.join(OUT, "og-default.jpg"));
-  console.log("banners / covers / og done");
+  // 배너·카테고리·브랜드·OG 이미지는 실제 사진(public/images/site/)으로 교체되어 더 이상 생성하지 않습니다.
 }
 
 main().catch((e) => {
