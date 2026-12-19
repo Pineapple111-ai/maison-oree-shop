@@ -59,7 +59,8 @@ async function renderSection(s: HomepageSection) {
       );
     }
     case "popular_brands": {
-      const brands = (await catalog.getBrands()).sort((a, b) => b.product_count - a.product_count).slice(0, s.limit);
+      // 관리자 페이지의 브랜드 노출 순서(display_order)를 그대로 따릅니다
+      const brands = (await catalog.getBrands()).slice(0, s.limit);
       return (
         <section key={s.id} className="container-x py-8 md:py-12">
           <SectionHeading titleEn={s.title_en} title={`${s.title} ${brands.length}개`} href={s.view_all_url} hrefLabel="전체 브랜드" />

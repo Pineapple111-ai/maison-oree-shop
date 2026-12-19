@@ -44,7 +44,7 @@ export function BrandDirectory({ brands, initialMode }: { brands: BrandWithCount
     return [...m.entries()];
   }, [filtered, mode]);
 
-  const popular = filtered.filter((b) => b.is_popular).sort((a, b) => b.product_count - a.product_count);
+  const popular = filtered.filter((b) => b.is_popular); // 관리자 노출 순서 유지
 
   return (
     <div className="container-x">

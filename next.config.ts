@@ -3,8 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    // 추후 Supabase Storage / Cloudflare R2 도메인을 여기에 추가합니다.
-    remotePatterns: [],
+    remotePatterns: [
+      // 관리자에서 업로드한 이미지 (Supabase Storage)
+      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
+      // CSV 일괄 등록 시 외부 이미지 주소도 허용 (https 만)
+      { protocol: "https", hostname: "**" },
+    ],
   },
   turbopack: {
     rules: {
