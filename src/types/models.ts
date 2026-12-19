@@ -169,6 +169,10 @@ export interface Banner {
   link_url: string | null;
   image_url: string | null;
   mobile_image_url: string | null;
+  /** 이벤트 배너 배경색 (예: #EDE6DA) */
+  bg_color: string | null;
+  /** 기간·조건 등 작은 안내 문구 */
+  note: string | null;
   theme: "light" | "dark";
   starts_at: ISODateString | null;
   ends_at: ISODateString | null;
