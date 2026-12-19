@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { Minus, Plus, Share2, Star, Truck } from "lucide-react";
+import { Minus, Plus, Share2, Star, Truck, X } from "lucide-react";
 import type { ProductDetail } from "@/types/view";
 import type { SiteSettings } from "@/types/models";
 import { Button } from "@/components/ui/button";
@@ -21,9 +21,9 @@ export function ProductView({ product, shipping }: { product: ProductDetail; shi
   const p = product;
   const colorOpt = p.options.find((o) => o.name === "color");
   const sizeOpt = p.options.find((o) => o.name === "size");
-  const [color, setColor] = useState<string | null>(colorOpt?.values.length === 1 ? colorOpt.values[0].value : null);
-  const [size, setSize] = useState<string | null>(sizeOpt?.values.length === 1 ? sizeOpt.values[0].value : null);
-  const [qty, setQty] = useState(1);
+  const singleColor = colorOpt?.values.length === 1 ? colorOpt.values[0].value : null;
+  const singleSize = sizeOpt?.values.length === 1 ? sizeOpt.values[0].value : null;
+  const [color, setColor] = useState<string | null>(singleColor);
   const [sheet, setSheet] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
@@ -31,6 +31,15 @@ export function ProductView({ product, shipping }: { product: ProductDetail; shi
   const toggleAll = useCart((s) => s.toggleAll);
   const addViewed = useHistory((s) => s.addViewed);
   const showToast = useUI((s) => s.showToast);
+
+  /** 선택한 옵션 목록 (색상·사이즈 조합별 수량) */
+  type Selection = { variantId: string; color: string; size: string; qty: number };
+  const initial: Selection[] = (() => {
+    if (!singleColor || !singleSize) return [];
+    const v = p.variants.find((x) => x.options.color === singleColor && x.options.size === singleSize);
+    return v && v.stock > 0 ? [{ variantId: v.id, color: singleColor, size: singleSize, qty: 1 }] : [];
+  })();
+  const [selections, setSelections] = useState<Selection[]>(initial);
 
   useEffect(() => addViewed(p.id), [p.id, addViewed]);
 
@@ -42,48 +51,81 @@ export function ProductView({ product, shipping }: { product: ProductDetail; shi
 
   const stockOf = (c: string | null, s: string | null) =>
     p.variants.filter((v) => (!c || v.options.color === c) && (!s || v.options.size === s)).reduce((sum, v) => sum + v.stock, 0);
-  const variant = p.variants.find((v) => v.options.color === color && v.options.size === size);
-  const stock = variant?.stock ?? 0;
+  const variantOf = (c: string, s: string) => p.variants.find((v) => v.options.color === c && v.options.size === s);
+  const colorLabel = (c: string) => colorOpt?.values.find((v) => v.value === c)?.label ?? c;
+  const unitPrice = (variantId: string) => p.sale_price + (p.variants.find((v) => v.id === variantId)?.price_delta ?? 0);
+
+  const addSelection = (c: string, s: string) => {
+    const v = variantOf(c, s);
+    if (!v || v.stock < 1) return setError("선택한 옵션은 품절입니다.");
+    setError(null);
+    if (selections.some((x) => x.variantId === v.id)) return showToast("이미 선택한 옵션입니다. 수량을 조절해 주세요.");
+    setSelections((list) => [...list, { variantId: v.id, color: c, size: s, qty: 1 }]);
+  };
+
+  const pickColor = (c: string) => {
+    setColor(c);
+    setError(null);
+    if (singleSize) addSelection(c, singleSize);
+  };
+  const pickSize = (s: string) => {
+    if (!color) return setError("색상을 먼저 선택해 주세요.");
+    addSelection(color, s);
+  };
+  const setQty = (variantId: string, qty: number) =>
+    setSelections((list) =>
+      list.map((x) => {
+        if (x.variantId !== variantId) return x;
+        const stock = p.variants.find((v) => v.id === variantId)?.stock ?? 0;
+        return { ...x, qty: Math.max(1, Math.min(qty, MAX_QTY, stock)) };
+      }),
+    );
+  const removeSel = (variantId: string) => setSelections((list) => list.filter((x) => x.variantId !== variantId));
+
+  const totalQty = selections.reduce((n, x) => n + x.qty, 0);
+  const totalPrice = selections.reduce((n, x) => n + unitPrice(x.variantId) * x.qty, 0);
 
   const validate = () => {
     if (p.is_sold_out) return "품절된 상품입니다.";
-    if (!color) return "색상을 선택해 주세요.";
-    if (!size) return "사이즈를 선택해 주세요.";
-    if (!variant || stock < 1) return "선택한 옵션은 품절입니다.";
-    if (qty > stock) return `재고가 ${stock}개 남았습니다.`;
+    if (!selections.length) return colorOpt && !color ? "색상과 사이즈를 선택해 주세요." : "사이즈를 선택해 주세요.";
     return null;
   };
 
-  const toLine = () => ({
-    productId: p.id,
-    variantId: variant!.id,
-    slug: p.slug,
-    brand: p.brand.name,
-    name: p.name,
-    thumbnail: galleryImages[0]?.url ?? p.thumbnail_url,
-    color: color!,
-    colorLabel: colorOpt?.values.find((v) => v.value === color)?.label ?? color!,
-    size: size!,
-    unitPrice: p.sale_price + variant!.price_delta,
-    listPrice: p.list_price + variant!.price_delta,
-    quantity: qty,
-  });
+  const pushToCart = () => {
+    for (const x of selections) {
+      add({
+        productId: p.id,
+        variantId: x.variantId,
+        slug: p.slug,
+        brand: p.brand.name,
+        name: p.name,
+        thumbnail: p.images.find((i) => i.color_value === x.color)?.url ?? p.thumbnail_url,
+        color: x.color,
+        colorLabel: colorLabel(x.color),
+        size: x.size,
+        unitPrice: unitPrice(x.variantId),
+        listPrice: p.list_price + (unitPrice(x.variantId) - p.sale_price),
+        quantity: x.qty,
+      });
+    }
+  };
 
   const onAddCart = () => {
     const err = validate();
     setError(err);
     if (err) return setSheet(true);
-    add(toLine());
+    pushToCart();
+    setSelections(initial);
     setSheet(false);
-    showToast("장바구니에 담았습니다.", { label: "장바구니 보기", href: "/cart" });
+    showToast(`장바구니에 ${selections.length}개 옵션을 담았습니다.`, { label: "장바구니 보기", href: "/cart" });
   };
 
   const onBuyNow = () => {
     const err = validate();
     setError(err);
     if (err) return setSheet(true);
-    toggleAll(false); // 바로 구매: 이 상품만 선택된 상태로 주문서 이동
-    add(toLine());
+    toggleAll(false); // 바로 구매: 선택한 옵션만 주문서로
+    pushToCart();
     router.push("/checkout");
   };
 
@@ -114,7 +156,7 @@ export function ProductView({ product, shipping }: { product: ProductDetail; shi
               return (
                 <button
                   key={v.value}
-                  onClick={() => { setColor(v.value); setError(null); if (size && stockOf(v.value, size) === 0) setSize(null); }}
+                  onClick={() => pickColor(v.value)}
                   aria-pressed={color === v.value}
                   aria-label={`${v.label}${out ? " (품절)" : ""}`}
                   title={v.label}
@@ -128,7 +170,7 @@ export function ProductView({ product, shipping }: { product: ProductDetail; shi
           </div>
         </fieldset>
       )}
-      {sizeOpt && (
+      {sizeOpt && !singleSize && (
         <fieldset>
           <div className="mb-2.5 flex items-center justify-between">
             <legend className="text-[13px] font-medium">{sizeOpt.label}</legend>
@@ -142,9 +184,8 @@ export function ProductView({ product, shipping }: { product: ProductDetail; shi
                 <button
                   key={v.value}
                   disabled={out}
-                  onClick={() => { setSize(v.value); setError(null); setQty((q) => Math.min(q, Math.max(1, s))); }}
-                  aria-pressed={size === v.value}
-                  className={cn("relative h-11 border text-[13px]", size === v.value ? "border-ink bg-ink text-white" : "border-line hover:border-ink", out && "text-mute line-through hover:border-line")}
+                  onClick={() => pickSize(v.value)}
+                  className={cn("relative h-11 border text-[13px]", "border-line hover:border-ink", out && "text-mute line-through hover:border-line")}
                 >
                   {v.label}
                 </button>
@@ -153,19 +194,33 @@ export function ProductView({ product, shipping }: { product: ProductDetail; shi
           </div>
         </fieldset>
       )}
-      <div className="flex items-center justify-between">
-        <span className="text-[13px] font-medium">수량</span>
-        <div className="flex h-10 items-center border border-line">
-          <button onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="수량 감소" className="inline-flex size-10 items-center justify-center"><Minus className="size-3.5" /></button>
-          <span className="w-10 text-center text-sm tabular-nums" aria-live="polite">{qty}</span>
-          <button onClick={() => setQty((q) => Math.min(Math.min(MAX_QTY, stock || MAX_QTY), q + 1))} aria-label="수량 증가" className="inline-flex size-10 items-center justify-center"><Plus className="size-3.5" /></button>
-        </div>
-      </div>
+      {!color && colorOpt && !p.is_sold_out && <p className="text-xs text-warmgrey">색상을 고른 뒤 사이즈를 누르면 아래에 추가됩니다. 여러 색상·사이즈를 함께 담을 수 있습니다.</p>}
+      {selections.length > 0 && (
+        <ul className="space-y-2" aria-label="선택한 옵션">
+          {selections.map((x) => {
+            const stock = p.variants.find((v) => v.id === x.variantId)?.stock ?? 0;
+            return (
+              <li key={x.variantId} className="bg-ivory p-3.5">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-[13px]">{colorLabel(x.color)}{!singleSize && ` / ${x.size}`}{stock <= 3 && <span className="ml-2 text-xs text-sale">{stock}개 남음</span>}</p>
+                  <button onClick={() => removeSel(x.variantId)} aria-label="옵션 삭제" className="-mt-1 -mr-1 inline-flex size-7 items-center justify-center text-warmgrey"><X className="size-4" /></button>
+                </div>
+                <div className="mt-2 flex items-center justify-between">
+                  <div className="flex h-8 items-center border border-line bg-white">
+                    <button onClick={() => setQty(x.variantId, x.qty - 1)} disabled={x.qty <= 1} aria-label="수량 감소" className="inline-flex size-8 items-center justify-center"><Minus className="size-3" /></button>
+                    <span className="w-8 text-center text-[13px] tabular-nums">{x.qty}</span>
+                    <button onClick={() => setQty(x.variantId, x.qty + 1)} disabled={x.qty >= Math.min(MAX_QTY, stock)} aria-label="수량 증가" className="inline-flex size-8 items-center justify-center"><Plus className="size-3" /></button>
+                  </div>
+                  <span className="text-sm font-semibold">{formatPrice(unitPrice(x.variantId) * x.qty)}</span>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
       <div className="flex items-center justify-between border-t border-line pt-4">
-        <span className="text-[13px] text-charcoal">
-          {variant ? (stock === 0 ? "품절" : stock <= 3 ? <span className="text-sale">품절 임박 · {stock}개 남음</span> : "구매 가능") : p.is_sold_out ? "품절" : "옵션을 선택해 주세요"}
-        </span>
-        <span className="text-lg font-semibold">{formatPrice((p.sale_price + (variant?.price_delta ?? 0)) * qty)}</span>
+        <span className="text-[13px] text-charcoal">{p.is_sold_out ? "품절" : `총 상품금액 (${totalQty}개)`}</span>
+        <span className="text-lg font-semibold">{formatPrice(totalPrice)}</span>
       </div>
       {error && <p role="alert" className="text-[13px] text-sale">{error}</p>}
     </div>
