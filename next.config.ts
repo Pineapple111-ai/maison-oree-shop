@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // 추후 Supabase Storage / Cloudflare R2 도메인을 여기에 추가합니다.
+    remotePatterns: [],
+  },
   turbopack: {
     rules: {
       "*.css": {

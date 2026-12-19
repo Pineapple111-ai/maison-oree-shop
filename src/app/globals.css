@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────── 디자인 토큰 ───────── */
+@theme {
+  --color-ink: #111111;
+  --color-charcoal: #3a3a3a;
+  --color-warmgrey: #8c857b;
+  --color-mute: #a8a198;
+  --color-line: #e6e1d8;
+  --color-line-strong: #cfc8bc;
+  --color-ivory: #f7f4ee;
+  --color-ivory-deep: #efeae1;
+  --color-champagne: #b49a6a;
+  --color-champagne-deep: #9a8152;
+  --color-sale: #9a3b2e;
+  --color-success: #3d5a45;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+
+  --radius-xs: 2px;
+  --breakpoint-3xl: 1600px;
+
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-slide-in-left: slide-in-left 220ms ease-out;
+  --animate-slide-in-right: slide-in-right 220ms ease-out;
+  --animate-slide-in-up: slide-in-up 220ms ease-out;
+
+  @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes slide-in-left { from { transform: translateX(-100%) } to { transform: translateX(0) } }
+  @keyframes slide-in-right { from { transform: translateX(100%) } to { transform: translateX(0) } }
+  @keyframes slide-in-up { from { transform: translateY(100%) } to { transform: translateY(0) } }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "tnum";
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  *, ::before, ::after { border-color: var(--color-line); }
+  :focus-visible { outline: 1px solid var(--color-ink); outline-offset: 2px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1600px] px-4 md:px-8 xl:px-12; }
+  .eyebrow { @apply font-serif text-[13px] uppercase tracking-[0.24em] text-warmgrey; }
+  .section-title { @apply font-serif text-[26px] leading-none tracking-[0.06em] md:text-[34px]; }
+  .label { @apply text-[13px] font-medium text-charcoal; }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

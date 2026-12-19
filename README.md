@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MAISON ORÉE — 프리미엄 패션 편집숍 (프론트엔드)
 
-## Getting Started
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn 스타일 컴포넌트(Radix) · Zustand · pnpm
 
-First, run the development server:
+설계 문서(레퍼런스 분석, 사이트맵, 폴더 구조, 디자인 시스템, 데이터 모델, 단계별 계획): **[docs/PLAN.md](docs/PLAN.md)**
+
+## 실행
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local
+pnpm dev          # http://localhost:3000
+pnpm build        # 프로덕션 빌드
+pnpm typecheck    # 타입 검사
+pnpm lint
+pnpm images       # 샘플 이미지 재생성 (scripts/generate-images.ts)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 구조 요약
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 화면은 `@/lib/data` (catalog / content / account / orders) 만 사용합니다.
+- 현재 구현은 `src/lib/data/mock/*` (Mock). Supabase 연동 시 `src/lib/data/supabase/*`에 같은 인터페이스(`repositories.ts`)를 구현하고 `DATA_SOURCE=supabase`로 전환합니다.
+- DB 테이블 타입: `src/types/models.ts` / 화면용 조회 타입: `src/types/view.ts`
+- 상품 목록의 필터·정렬·페이지는 URL 쿼리(`?gender=women&brand=a,b&color=black&price_min=...&sort=price_asc&page=2`)와 연동됩니다.
+- 장바구니·찜·최근 본 상품·최근 검색어는 Zustand + localStorage (로그인 연동 시 서버 동기화).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 개발용으로 남겨둔 부분
 
-## Learn More
+| 기능 | 현재 | 연동 시 |
+|---|---|---|
+| 로그인/회원가입 | `src/lib/auth/actions.ts` 스텁 + 화면 | Supabase Auth |
+| 마이페이지 | 샘플 회원(`mockUser`) | 세션 사용자 |
+| 주문 | 서버에서 금액 재계산 후 `pending_payment` 주문 요청만 생성 | 결제사 승인 + 서버 검증 후 `paid` |
+| 문의/리뷰 작성 | 화면만 | inquiries / reviews 테이블 |
+| 주소 검색, 배송 조회 | 수동 입력 | 우편번호·택배 API |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+브랜드·상품·이미지는 모두 가상/자체 제작 샘플입니다. 실제 운영 시 사용 권한이 확보된 리소스로 교체하세요.
