@@ -49,7 +49,7 @@ async function renderSection(s: HomepageSection) {
                     <Image src={c.image_url} alt="" fill sizes="(min-width:768px) 12vw, 22vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
                   </span>
                   <span className="mt-2.5 block text-[12px] font-medium md:text-[13px]">{c.label}</span>
-                  <span className="hidden font-serif text-[11px] tracking-[0.14em] text-warmgrey md:block">{c.label_en}</span>
+                  <span className="hidden font-display text-[11px] tracking-[0.14em] text-warmgrey md:block">{c.label_en}</span>
                 </Link>
               </li>
             ))}
@@ -72,7 +72,7 @@ async function renderSection(s: HomepageSection) {
             {brands.map((b) => (
               <li key={b.id} className="border-r border-b border-line">
                 <Link href={`/brands/${b.slug}`} className="group flex h-24 flex-col items-center justify-center px-3 text-center transition-colors hover:bg-ivory md:h-32">
-                  <span className="font-serif text-[17px] tracking-[0.1em] md:text-xl">{b.name}</span>
+                  <span className="font-display text-[17px] tracking-[0.1em] md:text-xl">{b.name}</span>
                   <span className="mt-1 text-[11px] text-warmgrey">{b.name_ko} · {b.product_count}</span>
                 </Link>
               </li>
@@ -109,7 +109,7 @@ async function renderSection(s: HomepageSection) {
                   <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
                     {c.cover_image_url && <Image src={c.cover_image_url} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" />}
                   </div>
-                  <p className="mt-4 font-serif text-[13px] tracking-[0.2em] text-warmgrey">{c.title_en}</p>
+                  <p className="mt-4 font-display text-[13px] tracking-[0.2em] text-warmgrey">{c.title_en}</p>
                   <h3 className="mt-1 text-lg font-medium">{c.title}</h3>
                   {c.subtitle && <p className="mt-1 text-sm text-charcoal">{c.subtitle}</p>}
                 </Link>

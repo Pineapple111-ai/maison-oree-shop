@@ -17,7 +17,7 @@ export default async function CouponsPage() {
       <ul className="grid gap-3 md:grid-cols-2">
         {coupons.map((c) => (
           <li key={c.id} className="border border-line p-5">
-            <p className="font-serif text-3xl">{c.kind === "percent" ? `${c.value}%` : formatPrice(c.value)}</p>
+            <p className="font-display text-3xl">{c.kind === "percent" ? `${c.value}%` : formatPrice(c.value)}</p>
             <p className="mt-2 text-sm font-medium">{c.name}</p>
             <p className="mt-1 text-xs text-warmgrey">{formatPrice(c.min_order_amount)} 이상 구매 시{c.max_discount ? ` · 최대 ${formatPrice(c.max_discount)}` : ""} · {formatDate(c.expires_at)}까지</p>
           </li>

@@ -82,7 +82,7 @@ public/images/              자체 제작 상품·배너 이미지 (scripts/gene
 | champagne | #B49A6A | 포인트 (할인율, 활성 상태, 얇은 강조선) |
 | sale | #9A3B2E | 할인가 강조 (절제된 레드 브라운) |
 
-- 폰트: Pretendard(본문, 한글) / Cormorant Garamond(로고·섹션 타이틀·영문 포인트)
+- 폰트: Pretendard(본문, 한글) / Jost(로고·섹션 타이틀·영문 포인트, 고딕 계열)
 - 모서리: 0~2px. 카드 그림자 없음, 1px 라인으로 구분
 - 여백: 4px 그리드, 섹션 간격 모바일 56px / PC 96px
 - 모션: 150~200ms 색상/투명도 전환만. 이미지 호버 시 두 번째 이미지 교체

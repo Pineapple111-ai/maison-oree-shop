@@ -10,7 +10,7 @@ export default async function CsHome() {
       <section className="grid gap-6 bg-ivory p-6 md:grid-cols-2 md:p-8">
         <div>
           <p className="eyebrow">Customer Center</p>
-          <a href={`tel:${cs.phone}`} className="mt-2 block font-serif text-4xl">{cs.phone}</a>
+          <a href={`tel:${cs.phone}`} className="mt-2 block font-display text-4xl">{cs.phone}</a>
           <p className="mt-3 text-sm leading-6 text-charcoal">{cs.hours}<br />{cs.lunch}<br />{cs.closed}</p>
         </div>
         <div className="flex flex-col justify-end gap-2">

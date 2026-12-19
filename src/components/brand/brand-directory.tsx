@@ -78,7 +78,7 @@ export function BrandDirectory({ brands, initialMode }: { brands: BrandWithCount
               <Link href={`/brands/${b.slug}`} className="group block">
                 <div className="relative flex aspect-[3/2] items-center justify-center overflow-hidden bg-ivory">
                   {b.cover_image_url && <Image src={b.cover_image_url} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover opacity-90" />}
-                  <span className="relative px-3 text-center font-serif text-lg tracking-[0.12em] text-white mix-blend-difference md:text-2xl">{b.name}</span>
+                  <span className="relative px-3 text-center font-display text-lg tracking-[0.12em] text-white mix-blend-difference md:text-2xl">{b.name}</span>
                 </div>
                 <div className="mt-2 flex items-baseline justify-between">
                   <span className="text-[13px]">{b.name_ko}</span>
@@ -93,7 +93,7 @@ export function BrandDirectory({ brands, initialMode }: { brands: BrandWithCount
         <div className="mt-6">
           {groups!.map(([k, list]) => (
             <section key={k} id={`idx-${k}`} className="scroll-mt-48 border-b border-line py-6 md:grid md:grid-cols-[80px_1fr]">
-              <h2 className="mb-3 font-serif text-2xl md:mb-0">{k}</h2>
+              <h2 className="mb-3 font-display text-2xl md:mb-0">{k}</h2>
               <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map((b) => (
                   <li key={b.id}>

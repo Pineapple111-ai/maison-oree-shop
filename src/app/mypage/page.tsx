@@ -15,7 +15,7 @@ export default async function MypageHome() {
   return (
     <div className="space-y-10">
       <section className="bg-ink p-6 text-white md:p-8">
-        <p className="font-serif text-sm tracking-[0.2em] text-champagne">{GRADE[user.grade]} MEMBER</p>
+        <p className="font-display text-sm tracking-[0.2em] text-champagne">{GRADE[user.grade]} MEMBER</p>
         <p className="mt-2 text-xl">{user.name}님, 안녕하세요.</p>
         <dl className="mt-6 grid grid-cols-2 gap-4 text-sm md:max-w-sm">
           <div><dt className="text-white/60">적립금</dt><dd className="mt-1 text-lg">{formatPrice(user.points)}</dd></div>
@@ -27,7 +27,7 @@ export default async function MypageHome() {
         <ul className="grid grid-cols-4 border border-line text-center">
           {counts.map(([s, n]) => (
             <li key={s} className="border-r border-line py-5 last:border-r-0">
-              <p className="font-serif text-3xl">{n}</p>
+              <p className="font-display text-3xl">{n}</p>
               <p className="mt-1 text-xs text-charcoal">{ORDER_STATUS_LABELS[s]}</p>
             </li>
           ))}

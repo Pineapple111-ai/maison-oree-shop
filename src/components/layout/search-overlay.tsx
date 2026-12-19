@@ -179,7 +179,7 @@ export function SearchOverlay({ popularKeywords }: { popularKeywords: string[] }
                       {popularKeywords.map((k, i) => (
                         <li key={k}>
                           <button onClick={() => go(k)} className="flex items-center gap-3 text-[14px]">
-                            <span className={i < 3 ? "w-4 font-serif text-base text-champagne" : "w-4 font-serif text-base text-mute"}>{i + 1}</span>
+                            <span className={i < 3 ? "w-4 font-display text-base text-champagne" : "w-4 font-display text-base text-mute"}>{i + 1}</span>
                             {k}
                           </button>
                         </li>

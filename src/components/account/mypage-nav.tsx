@@ -26,7 +26,7 @@ export function MypageNav() {
       </ul>
       {/* PC: 사이드바 */}
       <nav className="hidden lg:block" aria-label="마이페이지 메뉴">
-        <Link href="/mypage" className="mb-8 block font-serif text-2xl tracking-[0.1em]">MY PAGE</Link>
+        <Link href="/mypage" className="mb-8 block font-display text-2xl tracking-[0.1em]">MY PAGE</Link>
         {MYPAGE_MENU.map((g) => (
           <div key={g.group} className="mb-8">
             <p className="mb-3 text-[13px] font-semibold">{g.group}</p>

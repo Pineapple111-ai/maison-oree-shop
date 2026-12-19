@@ -16,7 +16,7 @@
   --color-success: #3d5a45;
 
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-display: var(--font-jost), "Pretendard Variable", Pretendard, system-ui, sans-serif;
 
   --radius-xs: 2px;
   --breakpoint-3xl: 1600px;
@@ -51,8 +51,8 @@
 
 @layer components {
   .container-x { @apply mx-auto w-full max-w-[1600px] px-4 md:px-8 xl:px-12; }
-  .eyebrow { @apply font-serif text-[13px] uppercase tracking-[0.24em] text-warmgrey; }
-  .section-title { @apply font-serif text-[26px] leading-none tracking-[0.06em] md:text-[34px]; }
+  .eyebrow { @apply font-display text-[13px] uppercase tracking-[0.24em] text-warmgrey; }
+  .section-title { @apply font-display text-[26px] leading-none tracking-[0.06em] md:text-[34px]; }
   .label { @apply text-[13px] font-medium text-charcoal; }
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }

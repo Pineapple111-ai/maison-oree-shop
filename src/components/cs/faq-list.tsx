@@ -16,7 +16,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
       </div>
       <Accordion type="single" collapsible className="border-t border-ink">
         {list.map((f) => (
-          <AccordionItem key={f.id} value={f.id} title={<span id={f.id} className="scroll-mt-40"><span className="mr-2 font-serif text-lg text-champagne">Q</span>{f.question}</span>}>
+          <AccordionItem key={f.id} value={f.id} title={<span id={f.id} className="scroll-mt-40"><span className="mr-2 font-display text-lg text-champagne">Q</span>{f.question}</span>}>
             <p className="bg-ivory p-4">{f.answer}</p>
           </AccordionItem>
         ))}

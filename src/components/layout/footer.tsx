@@ -8,7 +8,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <p className="eyebrow mb-3">Customer Center</p>
-          <a href={`tel:${cs.phone}`} className="font-serif text-3xl tracking-wide">{cs.phone}</a>
+          <a href={`tel:${cs.phone}`} className="font-display text-3xl tracking-wide">{cs.phone}</a>
           <p className="mt-3 text-[13px] leading-6 text-charcoal">{cs.hours}<br />{cs.lunch} · {cs.closed}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {cs.channels.map((c) => (
@@ -55,7 +55,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             상호 {business.company} · 대표 {business.ceo} · 사업자등록번호 {business.registration_no} · 통신판매업신고 {business.mail_order_no}
             <br />주소 {business.address} · 개인정보보호책임자 {business.privacy_officer} · 이메일 {cs.email}
           </p>
-          <p className="mt-4 font-serif tracking-[0.2em] text-charcoal">© {settings.site_name}</p>
+          <p className="mt-4 font-display tracking-[0.2em] text-charcoal">© {settings.site_name}</p>
         </div>
       </div>
     </footer>

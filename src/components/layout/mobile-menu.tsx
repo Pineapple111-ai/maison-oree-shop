@@ -39,7 +39,7 @@ export function MobileMenu({ nav }: { nav: NavigationData }) {
               <ChevronLeft className="size-5" strokeWidth={1.5} /> {stack.label}
             </button>
           ) : (
-            <span className="font-serif text-lg tracking-[0.2em]">MENU</span>
+            <span className="font-display text-lg tracking-[0.2em]">MENU</span>
           )}
         </div>
 

@@ -20,7 +20,7 @@ export function CsNav() {
         ))}
       </ul>
       <nav className="hidden lg:block" aria-label="고객센터 메뉴">
-        <p className="mb-8 font-serif text-2xl tracking-[0.1em]">CUSTOMER</p>
+        <p className="mb-8 font-display text-2xl tracking-[0.1em]">CUSTOMER</p>
         <ul className="space-y-3">
           {MENU.map(([l, h]) => (
             <li key={h}><Link href={h} className={cn("text-[13px]", active(h) ? "font-medium underline underline-offset-4" : "text-charcoal hover:text-ink")}>{l}</Link></li>

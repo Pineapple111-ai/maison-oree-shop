@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond } from "next/font/google";
+import { Jost } from "next/font/google";
 import { content } from "@/lib/data";
 import { getNavigation } from "@/lib/navigation";
 import { SITE_URL } from "@/lib/site";
@@ -10,8 +10,9 @@ import { BottomNav } from "@/components/layout/bottom-nav";
 import { Toast } from "@/components/layout/toast";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+/** 영문 포인트 폰트: Jost (고딕 계열, Pretendard와 조화) */
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: "swap",
@@ -41,7 +42,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [settings, nav] = await Promise.all([content.getSiteSettings(), getNavigation()]);
   return (
-    <html lang="ko" className={cormorant.variable}>
+    <html lang="ko" className={jost.variable}>
       <head>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link

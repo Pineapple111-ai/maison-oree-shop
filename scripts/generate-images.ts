@@ -174,9 +174,9 @@ async function main() {
 
   // 6) OG 기본 이미지 (1200x630, JPEG)
   const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="100%" height="100%" fill="#111111"/>
-    <text x="600" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="88" letter-spacing="14" fill="#F7F4EE">MAISON ORÉE</text>
+    <text x="600" y="320" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="88" letter-spacing="14" fill="#F7F4EE">MAISON ORÉE</text>
     <line x1="540" y1="370" x2="660" y2="370" stroke="#B49A6A" stroke-width="2"/>
-    <text x="600" y="420" text-anchor="middle" font-family="Georgia, serif" font-size="26" letter-spacing="6" fill="#B49A6A">CURATED LUXURY</text></svg>`;
+    <text x="600" y="420" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="6" fill="#B49A6A">CURATED LUXURY</text></svg>`;
   await sharp(Buffer.from(og)).jpeg({ quality: 85 }).toFile(path.join(OUT, "og-default.jpg"));
   console.log("banners / covers / og done");
 }

@@ -143,7 +143,7 @@ export default async function ProductPage({ params }: Props) {
           {p.review_count > 0 ? (
             <>
               <div className="mt-6 flex items-center gap-4 bg-ivory p-5">
-                <span className="font-serif text-4xl">{p.rating_avg.toFixed(1)}</span>
+                <span className="font-display text-4xl">{p.rating_avg.toFixed(1)}</span>
                 <span className="flex gap-0.5">
                   {Array.from({ length: 5 }, (_, i) => <Star key={i} className={i < Math.round(p.rating_avg) ? "size-4 fill-ink text-ink" : "size-4 text-line-strong"} />)}
                 </span>

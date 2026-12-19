@@ -23,7 +23,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
         {brand.cover_image_url && <Image src={brand.cover_image_url} alt="" fill priority sizes="100vw" className="object-cover opacity-40" />}
         <div className="relative container-x py-12 md:py-20">
           <div className="[&_*]:!text-white/70"><Breadcrumbs items={[{ label: "브랜드", href: "/brands" }, { label: brand.name }]} /></div>
-          <h1 className="mt-8 font-serif text-4xl tracking-[0.1em] md:text-6xl">{brand.name}</h1>
+          <h1 className="mt-8 font-display text-4xl tracking-[0.1em] md:text-6xl">{brand.name}</h1>
           <p className="mt-2 text-sm text-white/70">{brand.name_ko}{brand.country && ` · ${brand.country}`}</p>
           {brand.description && <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/85">{brand.description}</p>}
         </div>

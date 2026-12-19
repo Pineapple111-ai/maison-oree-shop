@@ -42,8 +42,8 @@ export function Hero({ banners }: { banners: Banner[] }) {
           <div className={cn("absolute inset-0 flex items-end md:items-center", b.theme === "dark" ? "text-white" : "text-ink")}>
             <div className="container-x pb-20 md:pb-0">
               <div className="max-w-lg">
-                {b.eyebrow && <p className="font-serif text-[13px] tracking-[0.3em] opacity-80">{b.eyebrow}</p>}
-                <h2 className="mt-3 font-serif text-[40px] leading-[1.05] font-medium md:text-7xl">{b.title}</h2>
+                {b.eyebrow && <p className="font-display text-[13px] tracking-[0.3em] opacity-80">{b.eyebrow}</p>}
+                <h2 className="mt-3 font-display text-[40px] leading-[1.05] font-medium md:text-7xl">{b.title}</h2>
                 {b.subtitle && <p className="mt-4 text-sm opacity-85 md:text-base">{b.subtitle}</p>}
                 {b.link_url && b.cta_label && (
                   <Link
