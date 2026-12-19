@@ -58,6 +58,8 @@ export interface ContentRepository {
   getCategoryShortcuts(): Promise<{ label: string; label_en: string; href: string; image_url: string }[]>;
   getReviews(productId: string, page: number, pageSize: number): Promise<Paginated<Review>>;
   getProductInquiries(productId: string): Promise<Inquiry[]>;
+  /** 메인 리뷰 게시판용 최신 리뷰 */
+  getRecentReviews(limit: number): Promise<Review[]>;
 }
 
 /** 인증 연동 전: 개발용 Mock 회원을 돌려줍니다. Supabase Auth 연동 시 세션 기반으로 교체. */

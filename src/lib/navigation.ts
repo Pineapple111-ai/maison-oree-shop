@@ -38,7 +38,7 @@ export async function getNavigation(): Promise<NavigationData> {
 
   const genderItems: NavItem[] = tree.map((root) => ({
     key: root.slug,
-    label: root.name_en,
+    label: root.name,
     href: `/category/${root.path}`,
     columns: root.children.map((g) => ({
       title: g.name,
@@ -50,7 +50,7 @@ export async function getNavigation(): Promise<NavigationData> {
 
   const groupItems: NavItem[] = PRODUCT_GROUPS.map((group) => ({
     key: group,
-    label: GROUP_LABELS[group].en,
+    label: GROUP_LABELS[group].ko,
     href: `/shop/${group}`,
     columns: tree.flatMap((root) =>
       root.children
@@ -64,30 +64,30 @@ export async function getNavigation(): Promise<NavigationData> {
     feature: { image: `/images/site/cat-${group}.webp`, title: `${GROUP_LABELS[group].ko} 전체보기`, href: `/shop/${group}` },
   }));
 
-  const popular = brands.filter((b) => b.is_popular).sort((a, b) => b.product_count - a.product_count);
   const seasonal = collections.filter((c) => c.kind !== "system");
 
+  const az = [...brands].sort((a, b) => a.name.localeCompare(b.name));
+  const perCol = Math.ceil(az.length / 4);
+  const brandColumns: NavColumn[] = Array.from({ length: 4 }, (_, i) => ({
+    title: i === 0 ? `전체 브랜드 A–Z (${az.length})` : "",
+    href: "/brands",
+    links: az.slice(i * perCol, (i + 1) * perCol).map((b) => ({ label: b.name, href: `/brands/${b.slug}` })),
+  }));
+
   const items: NavItem[] = [
+    { key: "brand", label: "브랜드", href: "/brands", columns: brandColumns, feature: { image: "/images/site/brand-cover-1.webp", title: "브랜드 전체보기", href: "/brands" } },
     {
-      key: "new", label: "NEW", href: "/collections/new",
+      key: "new", label: "신상품", href: "/collections/new",
       columns: [{ title: "신상품", href: "/collections/new", links: [{ label: "전체 신상품", href: "/collections/new" }, ...PRODUCT_GROUPS.map((g) => ({ label: GROUP_LABELS[g].ko, href: `/collections/new?group=${g}` }))] },
-        { title: "시즌 컬렉션 · 기획전", href: "/collections/new", links: seasonal.map((c) => ({ label: c.title, href: `/collections/${c.slug}` })) }],
+        { title: "기획전", href: "/collections/new", links: seasonal.map((c) => ({ label: c.title, href: `/collections/${c.slug}` })) }],
     },
     {
-      key: "best", label: "BEST", href: "/collections/best",
+      key: "best", label: "베스트", href: "/collections/best",
       columns: [{ title: "베스트", href: "/collections/best", links: [{ label: "전체 베스트", href: "/collections/best" }, { label: "남성 베스트", href: "/collections/best?gender=men" }, { label: "여성 베스트", href: "/collections/best?gender=women" }, { label: "추천 상품", href: "/collections/recommended" }, { label: "남녀공용", href: "/collections/unisex" }] }],
     },
-    {
-      key: "brand", label: "BRAND", href: "/brands",
-      columns: [
-        { title: "인기 브랜드", href: "/brands", links: popular.slice(0, 8).map((b) => ({ label: b.name, href: `/brands/${b.slug}` })) },
-        { title: "", href: "/brands", links: popular.slice(8, 16).map((b) => ({ label: b.name, href: `/brands/${b.slug}` })) },
-        { title: "브랜드 찾기", href: "/brands", links: [{ label: "전체 브랜드 A–Z", href: "/brands?sort=az" }, { label: "가나다순", href: "/brands?sort=ko" }] },
-      ],
-    },
-    ...genderItems,
     ...groupItems,
-    { key: "sale", label: "SALE", href: "/collections/sale", accent: true },
+    ...genderItems,
+    { key: "sale", label: "세일", href: "/collections/sale", accent: true },
   ];
 
   return {

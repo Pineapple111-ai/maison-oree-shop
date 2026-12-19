@@ -25,7 +25,7 @@ export function Hero({ banners }: { banners: Banner[] }) {
 
   return (
     <section
-      className="relative h-[72svh] max-h-[760px] min-h-[440px] overflow-hidden bg-ink md:h-[min(80svh,760px)]"
+      className="relative h-[58svh] max-h-[520px] min-h-[380px] overflow-hidden bg-ivory md:h-[520px] md:max-h-none"
       aria-roledescription="carousel"
       aria-label="메인 배너"
       onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
@@ -40,10 +40,10 @@ export function Hero({ banners }: { banners: Banner[] }) {
         <div key={b.id} aria-hidden={idx !== i} className={cn("absolute inset-0 transition-opacity duration-700", idx === i ? "opacity-100" : "pointer-events-none opacity-0")}>
           {b.image_url && <HeroImage desktop={b.image_url} mobile={b.mobile_image_url} priority={idx === 0} />}
           <div className={cn("absolute inset-0 flex items-end md:items-center", b.theme === "dark" ? "text-white" : "text-ink")}>
-            <div className="container-x pb-20 md:pb-0">
+            <div className="container-x pb-16 md:pb-0">
               <div className="max-w-lg">
-                {b.eyebrow && <p className="font-display text-[13px] tracking-[0.3em] opacity-80">{b.eyebrow}</p>}
-                <h2 className="mt-3 font-display text-[40px] leading-[1.05] font-medium md:text-7xl">{b.title}</h2>
+                {b.eyebrow && <p className="hidden font-display text-[13px] tracking-[0.3em] opacity-80 md:block">{b.eyebrow}</p>}
+                <h2 className="mt-3 font-display text-[36px] leading-[1.05] font-medium md:text-6xl">{b.title}</h2>
                 {b.subtitle && <p className="mt-4 text-sm opacity-85 md:text-base">{b.subtitle}</p>}
                 {b.link_url && b.cta_label && (
                   <Link

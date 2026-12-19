@@ -63,42 +63,45 @@ export function Header({ nav, siteName }: { nav: NavigationData; siteName: strin
       </div>
 
       <header className={cn("sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur transition-transform duration-200 lg:translate-y-0", hidden && "-translate-y-full")}>
-        <div className="container-x grid h-14 grid-cols-[1fr_auto_1fr] items-center lg:h-20">
-          {/* 좌측 */}
-          <div className="flex items-center gap-1">
-            <button className="-ml-2 inline-flex size-10 items-center justify-center lg:hidden" aria-label="메뉴 열기" onClick={() => setMenuOpen(true)}>
-              <Menu className="size-[22px]" strokeWidth={1.4} />
-            </button>
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="hidden h-10 w-full max-w-[300px] items-center gap-2 border-b border-ink/70 text-left text-sm text-mute lg:flex"
-              aria-label="상품 검색 열기"
-            >
-              <Search className="size-4 text-ink" strokeWidth={1.5} />
-              브랜드, 상품명, 상품코드 검색
-            </button>
+        <div className="container-x flex h-14 items-center gap-2 lg:h-[76px] lg:gap-10">
+          <button className="-ml-2 inline-flex size-10 shrink-0 items-center justify-center lg:hidden" aria-label="메뉴 열기" onClick={() => setMenuOpen(true)}>
+            <Menu className="size-[22px]" strokeWidth={1.4} />
+          </button>
+
+          <div className="flex flex-1 justify-center lg:flex-none lg:justify-start">
+            <Logo name={siteName} className="text-[19px] md:text-[24px]" />
           </div>
 
-          <Logo name={siteName} />
+          {/* PC 검색창 */}
+          <button
+            onClick={() => setSearchOpen(true)}
+            className="hidden h-11 max-w-[560px] flex-1 items-center justify-between border-[1.5px] border-ink px-4 text-left text-sm text-mute lg:mx-auto lg:flex"
+            aria-label="상품 검색 열기"
+          >
+            브랜드, 상품명, 상품코드로 검색해 보세요
+            <Search className="size-[18px] text-ink" strokeWidth={1.8} />
+          </button>
 
-          {/* 우측 */}
-          <div className="flex items-center justify-end gap-0.5 lg:gap-2">
+          <div className="flex shrink-0 items-center justify-end gap-0.5 lg:gap-4">
             <button className="inline-flex size-10 items-center justify-center lg:hidden" aria-label="검색" onClick={() => setSearchOpen(true)}>
               <Search className="size-[21px]" strokeWidth={1.4} />
             </button>
-            <Link href="/mypage" className="hidden size-10 items-center justify-center lg:inline-flex" aria-label="마이페이지">
-              <User className="size-[21px]" strokeWidth={1.4} />
+            <Link href="/mypage" className="hidden flex-col items-center gap-1 text-[11px] text-charcoal hover:text-ink lg:inline-flex" aria-label="마이페이지">
+              <User className="size-[21px] text-ink" strokeWidth={1.4} />
+              마이페이지
             </Link>
-            <Link href="/wishlist" className="relative hidden size-10 items-center justify-center lg:inline-flex" aria-label={`찜 목록 ${hydrated ? wishCount : 0}개`}>
-              <span className="relative"><Heart className="size-[21px]" strokeWidth={1.4} />{hydrated && <CountBadge n={wishCount} />}</span>
+            <Link href="/wishlist" className="relative hidden flex-col items-center gap-1 text-[11px] text-charcoal hover:text-ink lg:inline-flex" aria-label={`찜 목록 ${hydrated ? wishCount : 0}개`}>
+              <span className="relative text-ink"><Heart className="size-[21px]" strokeWidth={1.4} />{hydrated && <CountBadge n={wishCount} />}</span>
+              찜
             </Link>
-            <Link href="/cart" className="relative inline-flex size-10 items-center justify-center" aria-label={`장바구니 ${hydrated ? cartCount : 0}개`}>
-              <span className="relative"><ShoppingBag className="size-[21px]" strokeWidth={1.4} />{hydrated && <CountBadge n={cartCount} />}</span>
+            <Link href="/cart" className="relative inline-flex size-10 flex-col items-center justify-center gap-1 text-[11px] text-charcoal hover:text-ink lg:size-auto" aria-label={`장바구니 ${hydrated ? cartCount : 0}개`}>
+              <span className="relative text-ink"><ShoppingBag className="size-[21px]" strokeWidth={1.4} />{hydrated && <CountBadge n={cartCount} />}</span>
+              <span className="hidden lg:inline">장바구니</span>
             </Link>
           </div>
         </div>
 
-        <MegaMenu items={nav.items} />
+        <div className="hidden border-t border-line lg:block"><MegaMenu items={nav.items} /></div>
       </header>
 
       <MobileMenu nav={nav} />

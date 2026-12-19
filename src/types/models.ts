@@ -184,6 +184,8 @@ export type HomepageSectionType =
   | "product_carousel"
   | "product_grid"
   | "editorial"
+  | "review_board"
+  | "all_products"
   | "recently_viewed";
 
 /** 메인 섹션 — 관리자 페이지에서 순서/노출/데이터 소스를 제어 */

@@ -66,6 +66,16 @@ export const mockContentRepository: ContentRepository = {
   async getProductInquiries(productId) {
     return inquiriesFor(productId);
   },
+  async getRecentReviews(limit) {
+    return [...mockProducts.products]
+      .filter((p) => p.review_count > 0 && p.status === "on_sale")
+      .sort((a, b) => b.sales_count - a.sales_count)
+      .slice(0, limit * 2)
+      .map((p, i) => reviewsFor(p.id, p.review_count)[i % Math.min(p.review_count, 6)])
+      .filter(Boolean)
+      .sort((a, b) => b.created_at.localeCompare(a.created_at))
+      .slice(0, limit);
+  },
 };
 
 /* 개발용: 서버 메모리에 주문 요청 보관 (재시작 시 사라짐) */

@@ -55,16 +55,17 @@ export const banners: Banner[] = [
 export const homepageSections: HomepageSection[] = [
   { id: "hs_hero", type: "hero", title: null, title_en: null, subtitle: null, source: null, limit: 5, view_all_url: null, is_active: true, display_order: 1 },
   { id: "hs_cats", type: "category_shortcuts", title: "카테고리", title_en: "SHOP BY CATEGORY", subtitle: null, source: null, limit: 8, view_all_url: null, is_active: true, display_order: 2 },
-  { id: "hs_brands", type: "popular_brands", title: "인기 브랜드", title_en: "POPULAR BRANDS", subtitle: null, source: null, limit: 12, view_all_url: "/brands", is_active: true, display_order: 5 },
-  { id: "hs_new", type: "product_carousel", title: "신상품", title_en: "NEW ARRIVALS", subtitle: "이번 주 새로 입고된 아이템", source: { kind: "collection", slug: "new" }, limit: 12, view_all_url: "/collections/new", is_active: true, display_order: 4 },
-  { id: "hs_best", type: "product_grid", title: "인기 상품", title_en: "BEST SELLERS", subtitle: "지금 가장 많이 찾는 아이템", source: { kind: "collection", slug: "best" }, limit: 10, view_all_url: "/collections/best", is_active: true, display_order: 6 },
-  { id: "hs_men", type: "product_carousel", title: "남성 컬렉션", title_en: "MEN", subtitle: null, source: { kind: "query", gender: "men", sort: "popular" }, limit: 12, view_all_url: "/category/men", is_active: true, display_order: 7 },
-  { id: "hs_women", type: "product_carousel", title: "여성 컬렉션", title_en: "WOMEN", subtitle: null, source: { kind: "query", gender: "women", sort: "popular" }, limit: 12, view_all_url: "/category/women", is_active: true, display_order: 8 },
-  { id: "hs_bags", type: "product_carousel", title: "가방 컬렉션", title_en: "BAGS", subtitle: null, source: { kind: "query", group: "bags", sort: "recommended" }, limit: 12, view_all_url: "/shop/bags", is_active: true, display_order: 9 },
-  { id: "hs_shoes", type: "product_carousel", title: "신발 컬렉션", title_en: "SHOES", subtitle: null, source: { kind: "query", group: "shoes", sort: "recommended" }, limit: 12, view_all_url: "/shop/shoes", is_active: true, display_order: 10 },
-  { id: "hs_rec", type: "product_grid", title: "추천 상품", title_en: "EDITOR'S PICK", subtitle: null, source: { kind: "collection", slug: "recommended" }, limit: 10, view_all_url: "/collections/recommended", is_active: true, display_order: 11 },
-  { id: "hs_season", type: "editorial", title: "기획전", title_en: "EXHIBITIONS", subtitle: null, source: null, limit: 4, view_all_url: null, is_active: true, display_order: 3 },
-  { id: "hs_recent", type: "recently_viewed", title: "최근 본 상품", title_en: "RECENTLY VIEWED", subtitle: null, source: null, limit: 10, view_all_url: "/recent", is_active: true, display_order: 12 },
+  { id: "hs_brands", type: "popular_brands", title: "입점 브랜드", title_en: "BRANDS", subtitle: null, source: null, limit: 60, view_all_url: "/brands", is_active: true, display_order: 3 },
+  { id: "hs_best", type: "product_grid", title: "지금 가장 많이 찾는 상품", title_en: "TRENDING NOW", subtitle: null, source: { kind: "collection", slug: "best" }, limit: 10, view_all_url: "/collections/best", is_active: true, display_order: 4 },
+  { id: "hs_new", type: "product_grid", title: "이번 주 새로 입고된 상품", title_en: "NEW ARRIVALS", subtitle: null, source: { kind: "collection", slug: "new" }, limit: 10, view_all_url: "/collections/new", is_active: true, display_order: 5 },
+  { id: "hs_season", type: "editorial", title: "기획전", title_en: "EXHIBITIONS", subtitle: null, source: null, limit: 4, view_all_url: null, is_active: true, display_order: 6 },
+  { id: "hs_reviews", type: "review_board", title: "구매 고객 리뷰", title_en: "REAL REVIEW", subtitle: null, source: null, limit: 10, view_all_url: null, is_active: true, display_order: 7 },
+  { id: "hs_bags", type: "product_carousel", title: "가방", title_en: "BAGS", subtitle: null, source: { kind: "query", group: "bags", sort: "popular" }, limit: 12, view_all_url: "/shop/bags", is_active: true, display_order: 8 },
+  { id: "hs_shoes", type: "product_carousel", title: "신발", title_en: "SHOES", subtitle: null, source: { kind: "query", group: "shoes", sort: "popular" }, limit: 12, view_all_url: "/shop/shoes", is_active: false, display_order: 9 },
+  { id: "hs_men", type: "product_carousel", title: "남성", title_en: "MEN", subtitle: null, source: { kind: "query", gender: "men", sort: "popular" }, limit: 12, view_all_url: "/category/men", is_active: false, display_order: 10 },
+  { id: "hs_women", type: "product_carousel", title: "여성", title_en: "WOMEN", subtitle: null, source: { kind: "query", gender: "women", sort: "popular" }, limit: 12, view_all_url: "/category/women", is_active: false, display_order: 11 },
+  { id: "hs_all", type: "all_products", title: "전체 상품", title_en: "ALL PRODUCTS", subtitle: null, source: null, limit: 20, view_all_url: null, is_active: true, display_order: 12 },
+  { id: "hs_recent", type: "recently_viewed", title: "최근 본 상품", title_en: "RECENTLY VIEWED", subtitle: null, source: null, limit: 10, view_all_url: "/recent", is_active: true, display_order: 13 },
 ];
 
 /* ───────── 고객센터 ───────── */

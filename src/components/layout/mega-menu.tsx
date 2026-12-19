@@ -28,7 +28,7 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
 
   return (
     <nav className="relative hidden lg:block" aria-label="주요 메뉴" onMouseLeave={leave}>
-      <ul className="container-x flex h-12 items-center justify-center gap-7 xl:gap-10">
+      <ul className="container-x flex h-12 items-center gap-7 xl:gap-9">
         {items.map((item) => {
           const current = pathname === item.href || pathname.startsWith(item.href + "/");
           return (
@@ -38,9 +38,9 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
                 onFocus={() => item.columns && setOpen(item.key)}
                 aria-expanded={item.columns ? open === item.key : undefined}
                 className={cn(
-                  "relative inline-flex h-12 items-center text-[13px] font-medium tracking-[0.14em] transition-colors",
+                  "relative inline-flex h-12 items-center text-[14px] font-semibold transition-colors",
                   item.accent ? "text-sale" : "text-ink",
-                  "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-ink after:opacity-0 after:transition-opacity hover:after:opacity-100",
+                  "after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-ink after:opacity-0 after:transition-opacity hover:after:opacity-100",
                   (current || open === item.key) && "after:opacity-100",
                 )}
               >
