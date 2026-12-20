@@ -43,7 +43,7 @@ const reviewsByProduct = unstable_cache(
   async (productId: string) => {
     const { data } = await createAdminClient()
       .from("reviews").select("*").eq("product_id", productId).eq("is_visible", true).order("created_at", { ascending: false }).limit(200);
-    return (data ?? []) as Review[];
+    return ((data ?? []) as Review[]).map((r) => ({ ...r, user_id: null as unknown as Review["user_id"] })); // 작성 회원 정보는 화면에 넘기지 않습니다
   },
   ["reviews-by-product"],
   { tags: [SHOP_CACHE_TAG], revalidate: 300 },
@@ -53,7 +53,7 @@ const recentReviews = unstable_cache(
   async (limit: number) => {
     const { data } = await createAdminClient()
       .from("reviews").select("*").eq("is_visible", true).order("created_at", { ascending: false }).limit(limit);
-    return (data ?? []) as Review[];
+    return ((data ?? []) as Review[]).map((r) => ({ ...r, user_id: null as unknown as Review["user_id"] })); // 작성 회원 정보는 화면에 넘기지 않습니다
   },
   ["recent-reviews"],
   { tags: [SHOP_CACHE_TAG], revalidate: 300 },

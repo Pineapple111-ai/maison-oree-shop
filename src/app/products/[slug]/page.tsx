@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Lock, Star } from "lucide-react";
@@ -149,6 +150,7 @@ export default async function ProductPage({ params }: Props) {
 
         <section>
           <SectionTitle id="reviews">상품 리뷰 ({p.review_count.toLocaleString()})</SectionTitle>
+          <p className="mt-3 text-right text-xs text-warmgrey">구매하신 상품이면 <Link href="/mypage/reviews" className="underline underline-offset-4 hover:text-ink">마이페이지 › 리뷰 관리</Link>에서 리뷰를 쓸 수 있습니다.</p>
           {p.review_count > 0 ? (
             <>
               <div className="mt-6 flex items-center gap-4 bg-ivory p-5">
