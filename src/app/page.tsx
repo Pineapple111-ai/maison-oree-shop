@@ -134,7 +134,7 @@ async function renderSection(s: HomepageSection) {
       );
     }
     case "all_products": {
-      const res = await catalog.listProducts({ page: 1, pageSize: s.limit, sort: "newest" });
+      const res = await catalog.listProducts({ page: 1, pageSize: s.limit, sort: "recommended" });
       return (
         <section key={s.id} className="container-x py-10 md:py-16">
           <SectionHeading titleEn={s.title_en} title={s.title} />

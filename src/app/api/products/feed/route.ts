@@ -6,6 +6,6 @@ import { catalog } from "@/lib/data";
 export async function GET(req: NextRequest) {
   const page = Math.max(1, Math.min(500, Number(req.nextUrl.searchParams.get("page")) || 1));
   const size = Math.max(4, Math.min(40, Number(req.nextUrl.searchParams.get("size")) || 16));
-  const res = await catalog.listProducts({ page, pageSize: size, sort: "newest" });
+  const res = await catalog.listProducts({ page, pageSize: size, sort: "recommended" });
   return NextResponse.json({ items: res.items, page: res.page, totalPages: res.totalPages, total: res.total });
 }

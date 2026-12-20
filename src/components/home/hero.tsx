@@ -115,32 +115,30 @@ export function Hero({ banners }: { banners: Banner[] }) {
 
 function EventCard({ banner: b, priority }: { banner: Banner; priority: boolean }) {
   const dark = b.theme === "dark";
+  // 배경색은 화면 전체 폭, 글자·사진은 아래 상품 영역과 같은 폭(container) 안에 정렬
   const body = (
-    <div
-      className={cn("relative grid h-[440px] grid-rows-[auto_1fr] overflow-hidden md:h-[480px] md:grid-cols-2 md:grid-rows-1", dark ? "text-white" : "text-ink")}
-      style={{ backgroundColor: b.bg_color ?? "#EFEAE1" }}
-    >
-      <div className="relative z-10 flex flex-col p-6 md:justify-center md:py-14 md:pr-12 md:pl-8 xl:pl-12 min-[1600px]:pl-[calc((100vw-1600px)/2+48px)]">
-        <div>
+    <div className={cn("h-[460px] overflow-hidden md:h-[480px]", dark ? "text-white" : "text-ink")} style={{ backgroundColor: b.bg_color ?? "#EFEAE1" }}>
+      <div className="container-x grid h-full grid-rows-[auto_1fr] md:grid-cols-[1fr_1.1fr] md:grid-rows-1 md:gap-10">
+        <div className="flex flex-col py-7 md:justify-center md:py-14">
           {b.eyebrow && <p className="font-display text-[11px] font-medium tracking-[0.24em] opacity-70 md:text-[12px]">{b.eyebrow}</p>}
-          <h2 className="mt-2.5 text-[26px] leading-[1.25] font-bold tracking-tight whitespace-pre-line md:mt-4 md:text-[44px]">{b.title}</h2>
-          {b.subtitle && <p className="mt-2 text-[13px] opacity-80 md:mt-3 md:text-[15px]">{b.subtitle}</p>}
+          <h2 className="mt-2.5 text-[26px] leading-[1.25] font-bold tracking-tight whitespace-pre-line md:mt-4 md:text-[40px] xl:text-[46px]">{b.title}</h2>
+          {b.subtitle && <p className="mt-2 text-[13px] opacity-80 md:mt-4 md:text-[16px]">{b.subtitle}</p>}
+          <div className="mt-4 md:mt-9">
+            {b.cta_label && (
+              <span className={cn("inline-flex h-9 items-center gap-1.5 px-4 text-[12px] font-semibold transition-opacity group-hover:opacity-85 md:h-11 md:px-5 md:text-[13px]", dark ? "bg-white text-ink" : "bg-ink text-white")}>
+                {b.cta_label}
+                <ArrowRight className="size-3.5" />
+              </span>
+            )}
+            {b.note && <p className="mt-3 text-[11px] opacity-60 md:text-[12px]">{b.note}</p>}
+          </div>
         </div>
-        <div className="mt-4 md:mt-10">
-          {b.cta_label && (
-            <span className={cn("inline-flex h-9 items-center gap-1.5 px-4 text-[12px] font-semibold md:h-10 md:text-[13px]", dark ? "bg-white text-ink" : "bg-ink text-white")}>
-              {b.cta_label}
-              <ArrowRight className="size-3.5" />
-            </span>
-          )}
-          {b.note && <p className="mt-3 text-[11px] opacity-60 md:text-[12px]">{b.note}</p>}
-        </div>
+        {b.image_url && (
+          <div className="relative -mx-4 min-h-0 md:mx-0 md:my-8">
+            <Image src={b.image_url} alt="" fill priority={priority} sizes="(min-width:1600px) 800px, (min-width:768px) 52vw, 100vw" className="object-cover" />
+          </div>
+        )}
       </div>
-      {b.image_url && (
-        <div className="relative min-h-0">
-          <Image src={b.image_url} alt="" fill priority={priority} sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
-        </div>
-      )}
     </div>
   );
   return b.link_url ? (
