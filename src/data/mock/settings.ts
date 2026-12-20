@@ -9,6 +9,7 @@ export const siteSettings: SiteSettings = {
   site_name: "MAISON ORÉE",
   site_name_ko: "메종 오레",
   tagline: "Curated Luxury, Considered Living",
+  brand_color: "#FF4D00",
   cs: {
     phone: "1600-0000",
     email: "help@example.com",

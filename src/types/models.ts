@@ -396,6 +396,8 @@ export interface SiteSettings {
     privacy_officer: string;
   };
   social: { label: string; url: string }[];
+  /** 브랜드 포인트 컬러 (#RRGGBB). SALE 배지·할인율·강조에만 사용 */
+  brand_color?: string;
 }
 
 /* ───────────── 목록 조회 ───────────── */

@@ -164,8 +164,8 @@ function generate(): MockProductBundle {
       primary_category_id: cat.id,
       list_price: list,
       sale_price: sale,
-      thumbnail_url: `/images/p/${meta.shape}-${colors[0]}-a.webp`,
-      hover_image_url: `/images/p/${meta.shape}-${colors[0]}-b.webp`,
+      thumbnail_url: `/images/p2/${meta.shape}-${colors[0]}-a.webp`,
+      hover_image_url: `/images/p2/${meta.shape}-${colors[0]}-b.webp`,
       description:
         `※ 화면 구성 확인용 샘플 상품입니다. 실제 판매 상품이 아니며 상품명·가격·이미지는 모두 예시입니다.\n\n` +
         `${nounKo} · ${materials.join("·")} 소재 (예시)`,
@@ -200,7 +200,7 @@ function generate(): MockProductBundle {
         images.push({
           id: `${id}_img_${c}_${v}`,
           product_id: id,
-          url: `/images/p/${meta.shape}-${c}-${v}.webp`,
+          url: `/images/p2/${meta.shape}-${c}-${v}.webp`,
           alt: `${brand.name} ${name} ${COLORS[c].label} ${["정면", "측면", "디테일"][vi]}`,
           kind: "gallery",
           color_value: c,
@@ -211,7 +211,7 @@ function generate(): MockProductBundle {
     images.push({
       id: `${id}_img_detail`,
       product_id: id,
-      url: `/images/p/${meta.shape}-${colors[0]}-c.webp`,
+      url: `/images/p2/${meta.shape}-${colors[0]}-c.webp`,
       alt: `${name} 상세 이미지`,
       kind: "detail",
       color_value: null,

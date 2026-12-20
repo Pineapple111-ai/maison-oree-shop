@@ -1,18 +1,22 @@
 @import "tailwindcss";
 
+:root { --brand-accent: #ff4d00; }
+
 /* ───────── 디자인 토큰 ───────── */
 @theme {
+  /* 블랙 & 화이트 기반 + 브랜드 포인트 컬러 1개 (--brand-accent, 관리자 > 사이트 설정에서 변경) */
   --color-ink: #111111;
-  --color-charcoal: #3a3a3a;
-  --color-warmgrey: #8c857b;
-  --color-mute: #a8a198;
-  --color-line: #e6e1d8;
-  --color-line-strong: #cfc8bc;
-  --color-ivory: #f7f4ee;
-  --color-ivory-deep: #efeae1;
-  --color-champagne: #b49a6a;
-  --color-champagne-deep: #9a8152;
-  --color-sale: #9a3b2e;
+  --color-charcoal: #333333;
+  --color-warmgrey: #767676;
+  --color-mute: #a3a3a3;
+  --color-line: #e5e5e5;
+  --color-line-strong: #cccccc;
+  --color-ivory: #f5f5f5;
+  --color-ivory-deep: #ededed;
+  --color-accent: var(--brand-accent);
+  --color-champagne: var(--brand-accent);
+  --color-champagne-deep: #111111;
+  --color-sale: var(--brand-accent);
   --color-success: #3d5a45;
 
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;

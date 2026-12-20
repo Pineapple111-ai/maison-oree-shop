@@ -1,7 +1,7 @@
 /**
  * 자체 제작 샘플 이미지 생성기 (저작권 걱정 없는 일러스트).
  * 실행: pnpm images  — 상품 샘플 이미지만 생성 (고정 이미지는 public/images/site/ 의 사진 사용)
- * - 상품: public/images/p/{shape}-{color}-{a|b|c}.webp  (Mock 상품이 실제로 쓰는 조합만 생성)
+ * - 상품: public/images/p2/{shape}-{color}-{a|b|c}.webp  (Mock 상품이 실제로 쓰는 조합만 생성)
  * 실제 운영 시에는 Supabase Storage 또는 Cloudflare R2 에 올린 촬영 이미지로 대체합니다.
  */
 import fs from "node:fs";
@@ -69,7 +69,7 @@ const SHAPES: Record<string, Shape> = {
   hairclip: { body: ["M90 200 Q90 150 140 150 L260 150 Q310 150 310 200 Q310 230 280 230 L120 230 Q90 230 90 200 Z"], detail: ["M130 230 L120 290", "M170 230 L165 300", "M230 230 L235 300", "M270 230 L280 290"] },
 };
 
-const BG = { a: "#F3EFE7", b: "#E8E3DA", c: "#F6F3ED" } as const;
+const BG = { a: "#F4F4F4", b: "#EAEAEA", c: "#F8F8F8" } as const;
 
 function hexToRgb(h: string) {
   const n = parseInt(h.slice(1), 16);
@@ -86,8 +86,8 @@ function shade(h: string, amt: number) {
 
 function shapeSvg(shape: Shape, fill: string, transform: string) {
   const light = luminance(fill) > 0.7;
-  const stroke = light ? "#A39C90" : shade(fill, -0.12);
-  const detailStroke = light ? "#B7B0A4" : shade(fill, luminance(fill) < 0.25 ? 0.14 : -0.18);
+  const stroke = light ? "#9E9E9E" : shade(fill, -0.12);
+  const detailStroke = light ? "#B5B5B5" : shade(fill, luminance(fill) < 0.25 ? 0.14 : -0.18);
   return `<g transform="${transform}" stroke-linejoin="round" stroke-linecap="round">
     ${shape.body.map((d) => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`).join("")}
     ${(shape.strokeOnly ?? []).map((d) => `<path d="${d}" fill="none" stroke="${fill}" stroke-width="12"/><path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.5" opacity=".5"/>`).join("")}
@@ -121,7 +121,7 @@ async function main() {
     const [shape, color] = combo.split("|");
     if (!SHAPES[shape]) throw new Error(`Unknown shape ${shape}`);
     for (const v of ["a", "b", "c"] as const) {
-      const file = path.join(OUT, "p", `${shape}-${color}-${v}.webp`);
+      const file = path.join(OUT, "p2", `${shape}-${color}-${v}.webp`);
       if (fs.existsSync(file)) continue;
       await writeWebp(productSvg(shape, color, v), file);
       n++;

@@ -8,7 +8,7 @@ export function Skeleton({ className }: { className?: string }) {
 /** 실제 연동 전 기능임을 표시하는 개발용 안내 */
 export function DevNotice({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={cn("border border-dashed border-champagne/60 bg-ivory px-3 py-2 text-xs leading-relaxed text-champagne-deep", className)}>
+    <p className={cn("border border-dashed border-line-strong bg-ivory px-3 py-2 text-xs leading-relaxed text-charcoal", className)}>
       <span className="mr-1.5 font-semibold">개발용</span>
       {children}
     </p>

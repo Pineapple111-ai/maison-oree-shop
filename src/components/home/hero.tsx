@@ -90,7 +90,7 @@ export function Hero({ banners }: { banners: Banner[] }) {
         <div className="container-x mt-3 flex items-center justify-between gap-4">
           <div className="flex flex-1 gap-1" aria-hidden>
             {Array.from({ length: maxIndex + 1 }, (_, i) => (
-              <span key={i} className={cn("h-[2px] flex-1 transition-colors", i === index ? "bg-ink" : "bg-line")} />
+              <span key={i} className={cn("h-[2px] flex-1 transition-colors", i === index ? "bg-accent" : "bg-line")} />
             ))}
           </div>
           <div className="flex items-center gap-1 text-xs text-charcoal">
@@ -117,7 +117,7 @@ function EventCard({ banner: b, priority }: { banner: Banner; priority: boolean 
   const dark = b.theme === "dark";
   // 배경색은 화면 전체 폭, 글자·사진은 아래 상품 영역과 같은 폭(container) 안에 정렬
   const body = (
-    <div className={cn("h-[460px] overflow-hidden md:h-[480px]", dark ? "text-white" : "text-ink")} style={{ backgroundColor: b.bg_color ?? "#EFEAE1" }}>
+    <div className={cn("h-[460px] overflow-hidden md:h-[480px]", dark ? "text-white" : "text-ink")} style={{ backgroundColor: b.bg_color ?? "#F2F2F2" }}>
       <div className="container-x grid h-full grid-rows-[auto_1fr] md:grid-cols-[1fr_1.1fr] md:grid-rows-1 md:gap-10">
         <div className="flex flex-col py-7 md:justify-center md:py-14">
           {b.eyebrow && <p className="font-display text-[11px] font-medium tracking-[0.24em] opacity-70 md:text-[12px]">{b.eyebrow}</p>}

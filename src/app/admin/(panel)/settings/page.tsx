@@ -28,6 +28,7 @@ export default async function SettingsPage() {
             {t("site_name", "쇼핑몰 이름 (영문)", s.site_name)}
             {t("site_name_ko", "쇼핑몰 이름 (한글)", s.site_name_ko)}
             {t("tagline", "한 줄 소개", s.tagline)}
+            {t("brand_color", "브랜드 포인트 컬러", s.brand_color ?? "#FF4D00", "#RRGGBB 형식. SALE 배지·할인율·강조 표시에만 쓰입니다.")}
           </div>
         </Card>
         <Card title="고객센터">
