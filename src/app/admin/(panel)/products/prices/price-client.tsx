@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { parseCsv } from "@/lib/admin/csv";
+import { readTable, saveBlob, todayStamp, XLSX_MIME } from "@/lib/admin/sheet";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import {
@@ -16,60 +16,6 @@ const HEADERS = ["상품코드", "브랜드", "상품명", "정가", "판매가"
 const CODE_KEYS = ["상품코드", "코드"];
 const LIST_KEYS = ["정가", "정상가"];
 const SALE_KEYS = ["판매가"];
-
-function today() {
-  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date()).replace(/-/g, "");
-}
-
-function saveBlob(name: string, blob: Blob) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-/** 엑셀 셀 값을 글자로 (수식이면 계산 결과) */
-function cellText(v: unknown): string {
-  if (v == null) return "";
-  if (typeof v === "number") return String(v);
-  if (typeof v === "string") return v;
-  if (v instanceof Date) return "";
-  if (typeof v === "object") {
-    const o = v as { result?: unknown; richText?: { text: string }[]; text?: string; formula?: string };
-    if ("formula" in o || "sharedFormula" in o) return o.result == null ? "?수식" : cellText(o.result);
-    if (o.richText) return o.richText.map((t) => t.text).join("");
-    if (o.text != null) return String(o.text);
-  }
-  return String(v);
-}
-
-async function readTable(file: File): Promise<string[][]> {
-  const buf = await file.arrayBuffer();
-  if (/\.csv$/i.test(file.name)) {
-    let text: string;
-    try {
-      text = new TextDecoder("utf-8", { fatal: true }).decode(buf);
-    } catch {
-      text = new TextDecoder("euc-kr").decode(buf);
-    }
-    return parseCsv(text);
-  }
-  const ExcelJS = (await import("exceljs")).default;
-  const wb = new ExcelJS.Workbook();
-  await wb.xlsx.load(buf);
-  const ws = wb.worksheets[0];
-  if (!ws) return [];
-  const out: string[][] = [];
-  for (let r = 1; r <= ws.rowCount; r++) {
-    const row = ws.getRow(r);
-    const cells: string[] = [];
-    for (let c = 1; c <= Math.max(ws.columnCount, row.cellCount); c++) cells.push(cellText(row.getCell(c).value));
-    out.push(cells);
-  }
-  return out;
-}
 
 export function PriceClient() {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -110,7 +56,7 @@ export function PriceClient() {
       });
       ws.autoFilter = { from: "A1", to: "F1" };
       const buf = await wb.xlsx.writeBuffer();
-      saveBlob(`가격수정_${today()}.xlsx`, new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+      saveBlob(`가격수정_${todayStamp()}.xlsx`, new Blob([buf], { type: XLSX_MIME }));
     } catch (e) {
       setErr(`내려받기에 실패했습니다: ${(e as Error).message}`);
     }
