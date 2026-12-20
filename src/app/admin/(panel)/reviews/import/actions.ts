@@ -2,6 +2,7 @@
 import { adminDb } from "@/lib/admin/db";
 import { refreshShop } from "@/lib/admin/revalidate";
 import { syncReviewStats } from "@/lib/admin/review-stats";
+import { maskName } from "@/lib/mask";
 
 type DB = Awaited<ReturnType<typeof adminDb>>["db"];
 type Fit = "small" | "true" | "large";
@@ -32,17 +33,6 @@ async function loadProducts(db: DB): Promise<ProductRow[]> {
 export async function productRefsAction(): Promise<ProductRef[]> {
   const { db } = await adminDb();
   return (await loadProducts(db)).map((p) => ({ code: p.code, brand: p.brands?.name ?? "", name: p.name }));
-}
-
-/** 김민지 → 김*지, 김민 → 김*, jason12 → jas**** · 이미 *가 있으면 그대로 */
-function maskName(raw: string): string {
-  const s = raw.trim().replace(/\s+/g, " ");
-  if (!s || s.includes("*")) return s;
-  const ch = [...s];
-  if (/^[\x21-\x7e]+$/.test(s)) return ch.length <= 3 ? ch[0] + "*".repeat(ch.length - 1) : ch.slice(0, 3).join("") + "*".repeat(ch.length - 3);
-  if (ch.length === 1) return s;
-  if (ch.length === 2) return ch[0] + "*";
-  return ch[0] + "*".repeat(ch.length - 2) + ch[ch.length - 1];
 }
 
 /** "5", "4.0", "★★★★☆", "4점" → 1~5 */

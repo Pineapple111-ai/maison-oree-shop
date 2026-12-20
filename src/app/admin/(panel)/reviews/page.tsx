@@ -30,6 +30,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-champagne">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span>
                   <span className="text-warmgrey">{r.author_masked} · {formatDate(r.created_at)}</span>
+                  {r.user_id && <Badge tone="default">회원 작성</Badge>}
                   {!r.is_visible && <Badge tone="grey">숨김</Badge>}
                 </div>
                 {r.products && <Link href={`/admin/products/${r.products.id}`} className="mt-1 block text-warmgrey hover:underline">{r.products.name}</Link>}

@@ -1,7 +1,7 @@
 import "server-only";
-import type { adminDb } from "@/lib/admin/db";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
-type DB = Awaited<ReturnType<typeof adminDb>>["db"];
+type DB = SupabaseClient;
 
 /**
  * 상품의 리뷰 수·평균 별점(products.review_count, rating_avg)을 보이는 리뷰 기준으로 다시 계산합니다.
