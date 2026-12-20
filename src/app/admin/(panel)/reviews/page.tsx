@@ -3,7 +3,7 @@ import Link from "next/link";
 import { adminDb } from "@/lib/admin/db";
 import { formatDate } from "@/lib/format";
 import type { Review } from "@/types/models";
-import { Badge, Empty, PageHeader, Pager } from "@/components/admin/ui";
+import { Badge, Empty, LinkButton, PageHeader, Pager } from "@/components/admin/ui";
 import { AdminForm, SubmitButton } from "@/components/admin/admin-form";
 import { deleteReview, setReviewVisible } from "./actions";
 
@@ -21,7 +21,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader title="리뷰" desc={`총 ${(count ?? 0).toLocaleString()}개 · 숨긴 리뷰는 쇼핑몰에 보이지 않습니다.`}
-        actions={<Link href={sp.hidden === "1" ? "/admin/reviews" : "/admin/reviews?hidden=1"} className="flex h-10 items-center text-[13px] text-warmgrey hover:text-ink">{sp.hidden === "1" ? "전체 보기" : "숨긴 리뷰만"}</Link>} />
+        actions={<><Link href={sp.hidden === "1" ? "/admin/reviews" : "/admin/reviews?hidden=1"} className="flex h-10 items-center text-[13px] text-warmgrey hover:text-ink">{sp.hidden === "1" ? "전체 보기" : "숨긴 리뷰만"}</Link><LinkButton href="/admin/reviews/import" variant="outline">엑셀 일괄등록</LinkButton></>} />
       {reviews.length ? (
         <ul className="divide-y divide-line border border-line bg-white">
           {reviews.map((r) => (
