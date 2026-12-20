@@ -23,7 +23,7 @@ export function OrderLookupForm() {
         });
       }}
     >
-      <Field label="주문번호" hint="주문 완료 화면에 표시된 번호 (예: 261220-7K3MQX2A)"><Input required value={no} onChange={(e) => setNo(e.target.value)} autoCapitalize="characters" /></Field>
+      <Field label="주문번호" hint="주문 완료 화면에 표시된 번호 (예: 261220-48291750)"><Input required value={no} onChange={(e) => setNo(e.target.value)} inputMode="numeric" /></Field>
       <Field label="주문자 휴대폰"><Input required inputMode="numeric" placeholder="010-0000-0000" value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} /></Field>
       {error && <p role="alert" className="text-[13px] text-sale">{error}</p>}
       <Button type="submit" size="lg" block disabled={pending}>{pending ? "조회 중…" : "조회하기"}</Button>

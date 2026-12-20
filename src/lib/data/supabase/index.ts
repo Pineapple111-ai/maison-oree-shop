@@ -131,13 +131,11 @@ export const supabaseAccountRepository: AccountRepository = {
 };
 
 /* ───────── 주문 요청 ───────── */
-/** 주문번호: 날짜(YYMMDD) + 무작위 8자리 (추측 방지) */
+/** 주문번호: 날짜(YYMMDD) + 무작위 숫자 8자리 (예: 261220-48291750). 순번이 아니라서 추측할 수 없습니다. */
 function makeOrderNo(): string {
   const d = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "2-digit", month: "2-digit", day: "2-digit" })
     .formatToParts(new Date()).filter((p) => p.type !== "literal").map((p) => p.value).join("");
-  const ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-  const tail = Array.from({ length: 8 }, () => ABC[randomInt(ABC.length)]).join("");
-  return `${d}-${tail}`;
+  return `${d}-${String(randomInt(100_000_000)).padStart(8, "0")}`;
 }
 
 export const supabaseOrderRepository: OrderRepository = {
