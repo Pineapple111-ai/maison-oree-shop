@@ -55,7 +55,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             상호 {business.company} · 대표 {business.ceo} · 사업자등록번호 {business.registration_no} · 통신판매업신고 {business.mail_order_no}
             <br />주소 {business.address} · 개인정보보호책임자 {business.privacy_officer} · 이메일 {cs.email}
           </p>
-          <p className="mt-4 font-display tracking-[0.2em] text-charcoal">© {settings.site_name}</p>
+          <p className="mt-4 font-display font-bold tracking-[0.08em] text-charcoal">© {settings.site_name}</p>
         </div>
       </div>
     </footer>

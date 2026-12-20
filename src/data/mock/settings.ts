@@ -6,8 +6,9 @@ import type { SiteSettings } from "@/types/models";
  * 아래 값은 개발용 예시이며, 실제 오픈 전 교체해야 합니다.
  */
 export const siteSettings: SiteSettings = {
-  site_name: "MAISON ORÉE",
-  site_name_ko: "메종 오레",
+  site_name: "LUXE SHOP",
+  site_name_ko: "럭스샵",
+  logo_url: "",
   tagline: "Curated Luxury, Considered Living",
   brand_color: "#FF4D00",
   cs: {
@@ -29,7 +30,7 @@ export const siteSettings: SiteSettings = {
     lead_time: "결제 완료 후 2–5 영업일",
   },
   business: {
-    company: "(주)메종오레 (개발용 예시)",
+    company: "(주)럭스샵 (개발용 예시)",
     ceo: "홍길동",
     registration_no: "000-00-00000",
     mail_order_no: "제0000-서울강남-00000호",

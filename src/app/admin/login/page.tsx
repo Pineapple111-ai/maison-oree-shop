@@ -13,7 +13,7 @@ export default async function AdminLoginPage() {
   return (
     <div className="flex min-h-dvh items-center justify-center px-4">
       <div className="w-full max-w-sm border border-line bg-white p-6 md:p-8">
-        <p className="font-display text-[13px] tracking-[0.24em] text-warmgrey">MAISON ORÉE</p>
+        <p className="font-display text-[13px] font-bold tracking-[0.12em] text-warmgrey">LUXE SHOP</p>
         <h1 className="mt-1 text-xl font-semibold">관리자 로그인</h1>
         {!isSupabaseAuthReady ? (
           <p className="mt-6 text-[14px] leading-relaxed text-sale">

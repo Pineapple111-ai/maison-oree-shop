@@ -1,4 +1,4 @@
-# MAISON ORÉE — 프리미엄 패션 편집숍 (프론트엔드)
+# LUXE SHOP(럭스샵) — 프리미엄 패션 편집숍 (프론트엔드)
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn 스타일 컴포넌트(Radix) · Zustand · pnpm · Netlify 배포 (`netlify.toml`)
 

@@ -371,6 +371,8 @@ export interface Coupon {
 export interface SiteSettings {
   site_name: string;
   site_name_ko: string;
+  /** 로고 이미지 경로 (비워두면 쇼핑몰 이름을 글자 로고로 표시) */
+  logo_url?: string;
   tagline: string;
   cs: {
     phone: string;

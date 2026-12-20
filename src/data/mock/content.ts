@@ -96,7 +96,7 @@ export const coupons: Coupon[] = [
 export const mockUser: User = {
   id: "user_dev",
   email: "member@example.com",
-  name: "김오레",
+  name: "김럭스",
   phone: "010-1234-5678",
   grade: "gold",
   points: 12500,
@@ -105,15 +105,15 @@ export const mockUser: User = {
 };
 
 export const mockAddresses: Address[] = [
-  { id: "addr1", user_id: "user_dev", label: "집", recipient: "김오레", phone: "010-1234-5678", zipcode: "06000", address1: "서울특별시 강남구 테헤란로 000", address2: "101동 1001호", is_default: true },
-  { id: "addr2", user_id: "user_dev", label: "회사", recipient: "김오레", phone: "010-1234-5678", zipcode: "04500", address1: "서울특별시 중구 세종대로 000", address2: "7층", is_default: false },
+  { id: "addr1", user_id: "user_dev", label: "집", recipient: "김럭스", phone: "010-1234-5678", zipcode: "06000", address1: "서울특별시 강남구 테헤란로 000", address2: "101동 1001호", is_default: true },
+  { id: "addr2", user_id: "user_dev", label: "회사", recipient: "김럭스", phone: "010-1234-5678", zipcode: "04500", address1: "서울특별시 중구 세종대로 000", address2: "7층", is_default: false },
 ];
 
 const sampleItems = products.slice(10, 16);
 export const mockOrders: Order[] = [
-  { id: "ord1", order_no: "261212-014", user_id: "user_dev", status: "delivered", orderer_name: "김오레", orderer_phone: "010-1234-5678", orderer_email: "member@example.com", recipient: "김오레", recipient_phone: "010-1234-5678", zipcode: "06000", address1: "서울특별시 강남구 테헤란로 000", address2: "101동 1001호", delivery_memo: "문 앞에 놓아주세요", items_amount: sampleItems[0].sale_price + sampleItems[1].sale_price, discount_amount: 0, shipping_fee: 0, total_amount: sampleItems[0].sale_price + sampleItems[1].sale_price, coupon_id: null, points_used: 0, payment_method: "신용카드", carrier: "CJ대한통운", tracking_no: "000000000000", created_at: "2026-12-12T05:10:00.000Z", updated_at: "2026-12-14T05:10:00.000Z" },
-  { id: "ord2", order_no: "261217-003", user_id: "user_dev", status: "shipping", orderer_name: "김오레", orderer_phone: "010-1234-5678", orderer_email: "member@example.com", recipient: "김오레", recipient_phone: "010-1234-5678", zipcode: "06000", address1: "서울특별시 강남구 테헤란로 000", address2: "101동 1001호", delivery_memo: null, items_amount: sampleItems[2].sale_price, discount_amount: 0, shipping_fee: sampleItems[2].sale_price >= 100000 ? 0 : 3000, total_amount: sampleItems[2].sale_price + (sampleItems[2].sale_price >= 100000 ? 0 : 3000), coupon_id: null, points_used: 0, payment_method: "신용카드", carrier: "CJ대한통운", tracking_no: "000000000001", created_at: "2026-12-17T02:00:00.000Z", updated_at: "2026-12-18T02:00:00.000Z" },
-  { id: "ord3", order_no: "261218-021", user_id: "user_dev", status: "preparing", orderer_name: "김오레", orderer_phone: "010-1234-5678", orderer_email: "member@example.com", recipient: "김오레", recipient_phone: "010-1234-5678", zipcode: "04500", address1: "서울특별시 중구 세종대로 000", address2: "7층", delivery_memo: null, items_amount: sampleItems[3].sale_price + sampleItems[4].sale_price, discount_amount: 0, shipping_fee: 0, total_amount: sampleItems[3].sale_price + sampleItems[4].sale_price, coupon_id: null, points_used: 0, payment_method: "신용카드", carrier: null, tracking_no: null, created_at: "2026-12-18T07:30:00.000Z", updated_at: "2026-12-18T07:30:00.000Z" },
+  { id: "ord1", order_no: "261212-014", user_id: "user_dev", status: "delivered", orderer_name: "김럭스", orderer_phone: "010-1234-5678", orderer_email: "member@example.com", recipient: "김럭스", recipient_phone: "010-1234-5678", zipcode: "06000", address1: "서울특별시 강남구 테헤란로 000", address2: "101동 1001호", delivery_memo: "문 앞에 놓아주세요", items_amount: sampleItems[0].sale_price + sampleItems[1].sale_price, discount_amount: 0, shipping_fee: 0, total_amount: sampleItems[0].sale_price + sampleItems[1].sale_price, coupon_id: null, points_used: 0, payment_method: "신용카드", carrier: "CJ대한통운", tracking_no: "000000000000", created_at: "2026-12-12T05:10:00.000Z", updated_at: "2026-12-14T05:10:00.000Z" },
+  { id: "ord2", order_no: "261217-003", user_id: "user_dev", status: "shipping", orderer_name: "김럭스", orderer_phone: "010-1234-5678", orderer_email: "member@example.com", recipient: "김럭스", recipient_phone: "010-1234-5678", zipcode: "06000", address1: "서울특별시 강남구 테헤란로 000", address2: "101동 1001호", delivery_memo: null, items_amount: sampleItems[2].sale_price, discount_amount: 0, shipping_fee: sampleItems[2].sale_price >= 100000 ? 0 : 3000, total_amount: sampleItems[2].sale_price + (sampleItems[2].sale_price >= 100000 ? 0 : 3000), coupon_id: null, points_used: 0, payment_method: "신용카드", carrier: "CJ대한통운", tracking_no: "000000000001", created_at: "2026-12-17T02:00:00.000Z", updated_at: "2026-12-18T02:00:00.000Z" },
+  { id: "ord3", order_no: "261218-021", user_id: "user_dev", status: "preparing", orderer_name: "김럭스", orderer_phone: "010-1234-5678", orderer_email: "member@example.com", recipient: "김럭스", recipient_phone: "010-1234-5678", zipcode: "04500", address1: "서울특별시 중구 세종대로 000", address2: "7층", delivery_memo: null, items_amount: sampleItems[3].sale_price + sampleItems[4].sale_price, discount_amount: 0, shipping_fee: 0, total_amount: sampleItems[3].sale_price + sampleItems[4].sale_price, coupon_id: null, points_used: 0, payment_method: "신용카드", carrier: null, tracking_no: null, created_at: "2026-12-18T07:30:00.000Z", updated_at: "2026-12-18T07:30:00.000Z" },
 ];
 
 export const mockOrderItems: OrderItem[] = [

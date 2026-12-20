@@ -1,4 +1,4 @@
-# MAISON ORÉE — 프리미엄 패션 편집숍 프론트엔드 설계서
+# LUXE SHOP(럭스샵) — 프리미엄 패션 편집숍 프론트엔드 설계서
 
 > 쇼핑몰 이름, 연락처, 운영시간 등은 모두 `site_settings` 데이터(`src/data/mock/settings.ts`)에서 바뀝니다. 코드 수정 없이 교체 가능합니다.
 

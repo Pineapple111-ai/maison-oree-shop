@@ -24,7 +24,7 @@ function CountBadge({ n }: { n: number }) {
   );
 }
 
-export function Header({ nav, siteName }: { nav: NavigationData; siteName: string }) {
+export function Header({ nav, siteName, logoUrl }: { nav: NavigationData; siteName: string; logoUrl?: string }) {
   const hydrated = useHydrated();
   const cartCount = useCart((s) => s.lines.length);
   const wishCount = useWishlist((s) => s.ids.length);
@@ -79,7 +79,7 @@ export function Header({ nav, siteName }: { nav: NavigationData; siteName: strin
             </button>
           </div>
 
-          <Logo name={siteName} className="text-[19px] md:text-[28px]" />
+          <Logo name={siteName} logoUrl={logoUrl} className="text-[20px] md:text-[30px]" />
 
           <div className="flex items-center justify-end gap-0.5 lg:gap-3">
             <button className="inline-flex size-10 items-center justify-center" aria-label="검색" onClick={() => setSearchOpen(true)}>

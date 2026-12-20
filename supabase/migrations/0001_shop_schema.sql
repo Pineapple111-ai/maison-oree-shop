@@ -1,4 +1,4 @@
--- MAISON ORÉE 쇼핑몰 스키마 (관리자 페이지 1차)
+-- LUXE SHOP(럭스샵) 쇼핑몰 스키마 (관리자 페이지 1차)
 -- 컬럼명은 src/types/models.ts 와 같습니다.
 
 create extension if not exists pgcrypto;
