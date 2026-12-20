@@ -202,6 +202,10 @@ export function createCatalog(data: CatalogData): CatalogRepository {
   function scope(query: ProductQuery): Scored[] {
     let list: Scored[] = products.filter((p) => p.status !== "hidden").map((p) => ({ p, score: 0 }));
     if (query.category) list = list.filter(({ p }) => productPaths.get(p.id)?.has(query.category!));
+    if (query.leaf?.length) {
+      const leaves = query.leaf;
+      list = list.filter(({ p }) => [...(productPaths.get(p.id) ?? [])].some((path) => leaves.some((l) => path.endsWith(`/${l}`))));
+    }
     if (query.collection) list = list.filter(({ p }) => inCollection(p, query.collection!));
     if (query.q?.trim()) {
       const tokens = tokenize(query.q);

@@ -120,8 +120,8 @@ async function renderSection(s: HomepageSection) {
       });
       if (!rows.length) return null;
       return (
-        <section key={s.id} className="container-x py-8 md:py-12">
-          <SectionHeading titleEn={s.title_en} title={s.title} />
+        <section key={s.id} className="container-x py-10 md:py-16">
+          <SectionHeading titleEn={s.title_en} title={s.title} href={s.view_all_url} hrefLabel="리뷰 더보기" />
           <ReviewBoard rows={rows} />
         </section>
       );
@@ -129,9 +129,9 @@ async function renderSection(s: HomepageSection) {
     case "all_products": {
       const res = await catalog.listProducts({ page: 1, pageSize: s.limit, sort: "newest" });
       return (
-        <section key={s.id} className="container-x py-8 md:py-12">
+        <section key={s.id} className="container-x py-10 md:py-16">
           <SectionHeading titleEn={s.title_en} title={s.title} />
-          <AllProducts initial={res.items} total={res.total} totalPages={res.totalPages} />
+          <AllProducts initial={res.items} total={res.total} totalPages={res.totalPages} pageSize={s.limit} />
         </section>
       );
     }

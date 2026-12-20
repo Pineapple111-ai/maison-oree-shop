@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/header";
 import { NoticeBar } from "@/components/layout/notice-bar";
 import { Footer } from "@/components/layout/footer";
 import { BottomNav } from "@/components/layout/bottom-nav";
+import { FloatingButtons } from "@/components/layout/floating-buttons";
 import { Toast } from "@/components/layout/toast";
 import { ShopChrome } from "@/components/layout/shop-chrome";
 import "./globals.css";
@@ -63,6 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <ShopChrome>
           <Footer settings={settings} />
           <BottomNav />
+          <FloatingButtons />
         </ShopChrome>
         <Toast />
       </body>

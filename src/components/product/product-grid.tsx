@@ -8,7 +8,7 @@ export function ProductGrid({ products, className, priorityCount = 0, dense }: {
     <div
       className={cn(
         dense
-          ? "grid grid-cols-2 gap-x-2.5 gap-y-8 md:grid-cols-4 md:gap-x-4 md:gap-y-10 lg:grid-cols-5"
+          ? "grid grid-cols-2 gap-x-2.5 gap-y-8 md:grid-cols-3 md:gap-x-5 md:gap-y-12 lg:grid-cols-4"
           : "grid grid-cols-2 gap-x-3 gap-y-9 md:grid-cols-3 md:gap-x-5 md:gap-y-12 lg:grid-cols-4 3xl:grid-cols-5",
         className,
       )}

@@ -58,6 +58,8 @@ export interface ProductQuery {
   gender?: Gender[];
   brand?: string[]; // brand slug
   category?: string; // category path (예: women/bags/tote) — 하위 포함
+  /** 성별 무관 최하위 카테고리 slug (예: wallets, watches) */
+  leaf?: string[];
   group?: ProductGroup[];
   collection?: string; // collection slug
   priceMin?: number;

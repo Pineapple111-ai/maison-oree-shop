@@ -7,10 +7,10 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react
 import type { Banner } from "@/types/models";
 import { cn } from "@/lib/utils";
 
-const GAP = 12;
+const GAP = 0;
 
 /**
- * 메인 이벤트 배너 — PC 2장, 모바일 1장씩 노출되는 카드형 슬라이드.
+ * 메인 이벤트 배너 — 전체 폭 슬라이드 (한 장씩).
  * 문구는 모두 배너 데이터(관리자에서 수정)이며 이미지는 배경 사진만 사용합니다.
  */
 export function Hero({ banners }: { banners: Banner[] }) {
@@ -71,24 +71,23 @@ export function Hero({ banners }: { banners: Banner[] }) {
   if (!banners.length) return null;
 
   return (
-    <section className="container-x pt-4 md:pt-6" aria-roledescription="carousel" aria-label="이벤트 배너">
+    <section className="relative" aria-roledescription="carousel" aria-label="메인 배너">
       <ul
         ref={listRef}
         onScroll={onScroll}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="scrollbar-none -mx-4 flex snap-x snap-mandatory overflow-x-auto scroll-px-4 px-4 md:mx-0 md:scroll-px-0 md:px-0"
-        style={{ gap: GAP }}
+        className="scrollbar-none flex snap-x snap-mandatory overflow-x-auto"
       >
         {banners.map((b, i) => (
-          <li key={b.id} className="w-[88%] shrink-0 snap-start md:w-[calc(50%-6px)]" aria-roledescription="slide" aria-label={`${i + 1} / ${banners.length}`}>
+          <li key={b.id} className="w-full shrink-0 snap-start" aria-roledescription="slide" aria-label={`${i + 1} / ${banners.length}`}>
             <EventCard banner={b} priority={i < 2} />
           </li>
         ))}
       </ul>
 
       {banners.length > 1 && (
-        <div className="mt-3 flex items-center justify-between gap-4">
+        <div className="container-x mt-3 flex items-center justify-between gap-4">
           <div className="flex flex-1 gap-1" aria-hidden>
             {Array.from({ length: maxIndex + 1 }, (_, i) => (
               <span key={i} className={cn("h-[2px] flex-1 transition-colors", i === index ? "bg-ink" : "bg-line")} />
@@ -118,16 +117,16 @@ function EventCard({ banner: b, priority }: { banner: Banner; priority: boolean 
   const dark = b.theme === "dark";
   const body = (
     <div
-      className={cn("relative grid h-[420px] grid-rows-[auto_1fr] overflow-hidden md:h-[380px] md:grid-cols-[1.15fr_1fr] md:grid-rows-1", dark ? "text-white" : "text-ink")}
+      className={cn("relative grid h-[440px] grid-rows-[auto_1fr] overflow-hidden md:h-[480px] md:grid-cols-2 md:grid-rows-1", dark ? "text-white" : "text-ink")}
       style={{ backgroundColor: b.bg_color ?? "#EFEAE1" }}
     >
-      <div className="relative z-10 flex flex-col p-6 md:justify-between md:p-9">
+      <div className="relative z-10 flex flex-col p-6 md:justify-center md:py-14 md:pr-12 md:pl-8 xl:pl-12 min-[1600px]:pl-[calc((100vw-1600px)/2+48px)]">
         <div>
           {b.eyebrow && <p className="font-display text-[11px] font-medium tracking-[0.24em] opacity-70 md:text-[12px]">{b.eyebrow}</p>}
-          <h2 className="mt-2.5 text-[24px] leading-[1.25] font-bold tracking-tight whitespace-pre-line md:mt-4 md:text-[32px]">{b.title}</h2>
+          <h2 className="mt-2.5 text-[26px] leading-[1.25] font-bold tracking-tight whitespace-pre-line md:mt-4 md:text-[44px]">{b.title}</h2>
           {b.subtitle && <p className="mt-2 text-[13px] opacity-80 md:mt-3 md:text-[15px]">{b.subtitle}</p>}
         </div>
-        <div className="mt-4 md:mt-0">
+        <div className="mt-4 md:mt-10">
           {b.cta_label && (
             <span className={cn("inline-flex h-9 items-center gap-1.5 px-4 text-[12px] font-semibold md:h-10 md:text-[13px]", dark ? "bg-white text-ink" : "bg-ink text-white")}>
               {b.cta_label}
@@ -139,7 +138,7 @@ function EventCard({ banner: b, priority }: { banner: Banner; priority: boolean 
       </div>
       {b.image_url && (
         <div className="relative min-h-0">
-          <Image src={b.image_url} alt="" fill priority={priority} sizes="(min-width:768px) 22vw, 88vw" className="object-cover" />
+          <Image src={b.image_url} alt="" fill priority={priority} sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
         </div>
       )}
     </div>

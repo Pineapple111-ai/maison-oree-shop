@@ -28,7 +28,7 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
 
   return (
     <nav className="relative hidden lg:block" aria-label="주요 메뉴" onMouseLeave={leave}>
-      <ul className="container-x flex h-12 items-center gap-7 xl:gap-9">
+      <ul className="container-x flex h-12 items-center justify-center gap-10 xl:gap-14">
         {items.map((item) => {
           const current = pathname === item.href || pathname.startsWith(item.href + "/");
           return (
@@ -38,7 +38,7 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
                 onFocus={() => item.columns && setOpen(item.key)}
                 aria-expanded={item.columns ? open === item.key : undefined}
                 className={cn(
-                  "relative inline-flex h-12 items-center text-[14px] font-semibold transition-colors",
+                  "relative inline-flex h-12 items-center text-[14px] font-semibold tracking-[0.04em] transition-colors",
                   item.accent ? "text-sale" : "text-ink",
                   "after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-ink after:opacity-0 after:transition-opacity hover:after:opacity-100",
                   (current || open === item.key) && "after:opacity-100",
@@ -53,7 +53,7 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
 
       {active?.columns && (
         <div className="absolute inset-x-0 top-full border-t border-b border-line bg-white" onMouseEnter={() => enter(active.key)}>
-          <div className="container-x grid grid-cols-[1fr_260px] gap-12 py-10">
+          <div className={cn("container-x grid gap-12 py-9", active.feature ? "grid-cols-[1fr_260px]" : "grid-cols-1")}>
             <div className="grid grid-cols-4 gap-x-10 gap-y-8">
               {active.columns.map((col, i) => (
                 <div key={`${col.title}-${i}`}>

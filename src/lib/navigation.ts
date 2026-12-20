@@ -1,6 +1,7 @@
 import "server-only";
 import { catalog, content } from "@/lib/data";
-import { GROUP_LABELS, PRODUCT_GROUPS } from "@/lib/constants";
+import { GROUP_LABELS } from "@/lib/constants";
+import type { ProductGroup } from "@/types/models";
 
 export interface NavLink {
   label: string;
@@ -28,66 +29,51 @@ export interface NavigationData {
 
 /** 헤더·모바일 메뉴 데이터. 카테고리/브랜드가 늘어나도 코드 수정 없이 반영됩니다. */
 export async function getNavigation(): Promise<NavigationData> {
-  const [tree, brands, keywords, notices, collections] = await Promise.all([
+  const [tree, brands, keywords, notices] = await Promise.all([
     catalog.getCategoryTree(),
     catalog.getBrands(),
     content.getPopularKeywords(),
     content.getBanners("notice_bar"),
-    catalog.listCollections(),
   ]);
 
-  const genderItems: NavItem[] = tree.map((root) => ({
-    key: root.slug,
-    label: root.name,
-    href: `/category/${root.path}`,
-    columns: root.children.map((g) => ({
-      title: g.name,
-      href: `/category/${g.path}`,
-      links: g.children.map((l) => ({ label: l.name, href: `/category/${l.path}` })),
-    })),
-    feature: { image: `/images/site/cat-${root.slug}.webp`, title: `${root.name} 신상품`, href: `/collections/new?gender=${root.slug}` },
-  }));
-
-  const groupItems: NavItem[] = PRODUCT_GROUPS.map((group) => ({
-    key: group,
-    label: GROUP_LABELS[group].ko,
-    href: `/shop/${group}`,
-    columns: tree.flatMap((root) =>
-      root.children
-        .filter((g) => g.group === group)
-        .map((g) => ({
-          title: `${root.name} ${g.name}`,
-          href: `/category/${g.path}`,
-          links: g.children.map((l) => ({ label: l.name, href: `/category/${l.path}` })),
-        })),
-    ),
-    feature: { image: `/images/site/cat-${group}.webp`, title: `${GROUP_LABELS[group].ko} 전체보기`, href: `/shop/${group}` },
-  }));
-
-  const seasonal = collections.filter((c) => c.kind !== "system");
+  /** 카테고리별 메뉴: 첫 열은 세부 분류, 나머지 열은 해당 상품이 있는 브랜드 */
+  const menuOf = async (key: string, label: string, href: string, group: ProductGroup, leaf: string[] | undefined, sub: NavLink[]): Promise<NavItem> => {
+    const res = await catalog.listProducts({ group: [group], leaf, pageSize: 1 });
+    const join = href.includes("?") ? "&" : "?";
+    const brandLinks = [...res.facets.brand].sort((a, b) => a.label.localeCompare(b.label)).map((f) => ({ label: f.label, href: `${href}${join}brand=${f.value}` }));
+    const per = Math.max(8, Math.ceil(brandLinks.length / 3));
+    const brandCols: NavColumn[] = [0, 1, 2]
+      .map((i) => ({ title: i === 0 ? "브랜드" : "", href, links: brandLinks.slice(i * per, (i + 1) * per) }))
+      .filter((c) => c.links.length);
+    return { key, label, href, columns: [{ title: label, href, links: [{ label: `${label} 전체`, href }, ...sub] }, ...brandCols] };
+  };
+  const leavesOf = (group: ProductGroup, exclude: string[] = []) => {
+    const seen = new Map<string, string>();
+    for (const root of tree) for (const g of root.children) if (g.group === group) for (const l of g.children) if (!exclude.includes(l.slug) && !seen.has(l.slug)) seen.set(l.slug, l.name);
+    return [...seen].map(([slug, name]) => ({ label: name, href: `/shop/${group}?type=${slug}` }));
+  };
+  const genderLinks = (group: ProductGroup) => tree.map((root) => ({ label: `${root.name} ${GROUP_LABELS[group].ko}`, href: `/shop/${group}?gender=${root.slug}` }));
 
   const az = [...brands].sort((a, b) => a.name.localeCompare(b.name));
   const perCol = Math.ceil(az.length / 4);
   const brandColumns: NavColumn[] = Array.from({ length: 4 }, (_, i) => ({
-    title: i === 0 ? `전체 브랜드 A–Z (${az.length})` : "",
+    title: i === 0 ? `전체 브랜드 (${az.length})` : "",
     href: "/brands",
     links: az.slice(i * perCol, (i + 1) * perCol).map((b) => ({ label: b.name, href: `/brands/${b.slug}` })),
   }));
 
+  const WALLETS = ["wallets", "card-wallets"];
+  const WATCHES = ["watches"];
   const items: NavItem[] = [
-    { key: "brand", label: "브랜드", href: "/brands", columns: brandColumns, feature: { image: "/images/site/brand-cover-1.webp", title: "브랜드 전체보기", href: "/brands" } },
-    {
-      key: "new", label: "신상품", href: "/collections/new",
-      columns: [{ title: "신상품", href: "/collections/new", links: [{ label: "전체 신상품", href: "/collections/new" }, ...PRODUCT_GROUPS.map((g) => ({ label: GROUP_LABELS[g].ko, href: `/collections/new?group=${g}` }))] },
-        { title: "기획전", href: "/collections/new", links: seasonal.map((c) => ({ label: c.title, href: `/collections/${c.slug}` })) }],
-    },
-    {
-      key: "best", label: "베스트", href: "/collections/best",
-      columns: [{ title: "베스트", href: "/collections/best", links: [{ label: "전체 베스트", href: "/collections/best" }, { label: "남성 베스트", href: "/collections/best?gender=men" }, { label: "여성 베스트", href: "/collections/best?gender=women" }, { label: "추천 상품", href: "/collections/recommended" }, { label: "남녀공용", href: "/collections/unisex" }] }],
-    },
-    ...groupItems,
-    ...genderItems,
-    { key: "sale", label: "세일", href: "/collections/sale", accent: true },
+    { key: "brand", label: "BRAND", href: "/brands", columns: brandColumns },
+    ...(await Promise.all([
+      menuOf("clothing", "의류", "/shop/clothing", "clothing", undefined, [...genderLinks("clothing"), ...leavesOf("clothing")]),
+      menuOf("bags", "가방", "/shop/bags", "bags", undefined, [...genderLinks("bags"), ...leavesOf("bags")]),
+      menuOf("wallets", "지갑", "/shop/accessories?type=wallets,card-wallets", "accessories", WALLETS, leavesOf("accessories").filter((l) => WALLETS.some((w) => l.href.endsWith(`=${w}`)))),
+      menuOf("shoes", "신발", "/shop/shoes", "shoes", undefined, [...genderLinks("shoes"), ...leavesOf("shoes")]),
+      menuOf("accessories", "악세사리", "/shop/accessories", "accessories", undefined, leavesOf("accessories", [...WALLETS, ...WATCHES])),
+      menuOf("watches", "시계", "/shop/accessories?type=watches", "accessories", WATCHES, genderLinks("accessories").map((l) => ({ label: l.label.replace("액세서리", "시계"), href: `${l.href}&type=watches` }))),
+    ])),
   ];
 
   return {

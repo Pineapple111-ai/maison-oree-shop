@@ -8,7 +8,7 @@ import { PAGE_SIZE, SORT_OPTIONS } from "@/lib/constants";
  */
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
-export const FILTER_KEYS = ["gender", "brand", "cat", "group", "price_min", "price_max", "color", "size", "material", "instock", "sale"] as const;
+export const FILTER_KEYS = ["gender", "brand", "cat", "type", "group", "price_min", "price_max", "color", "size", "material", "instock", "sale"] as const;
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 const list = (v: string | string[] | undefined) => (first(v) ?? "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -28,6 +28,7 @@ export function parseProductQuery(sp: RawSearchParams): ProductQuery {
     gender: list(sp.gender).filter((g): g is Gender => GENDERS.includes(g as Gender)),
     brand: list(sp.brand),
     category: first(sp.cat) || undefined,
+    leaf: list(sp.type),
     group: list(sp.group).filter((g): g is ProductGroup => GROUPS.includes(g as ProductGroup)),
     priceMin: num(sp.price_min),
     priceMax: num(sp.price_max),
