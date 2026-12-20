@@ -45,7 +45,7 @@ const reviewsByProduct = unstable_cache(
     return (data ?? []) as Review[];
   },
   ["reviews-by-product"],
-  { tags: [SHOP_CACHE_TAG], revalidate: 600 },
+  { tags: [SHOP_CACHE_TAG], revalidate: 300 },
 );
 
 const recentReviews = unstable_cache(
@@ -55,7 +55,7 @@ const recentReviews = unstable_cache(
     return (data ?? []) as Review[];
   },
   ["recent-reviews"],
-  { tags: [SHOP_CACHE_TAG], revalidate: 600 },
+  { tags: [SHOP_CACHE_TAG], revalidate: 300 },
 );
 
 const inquiriesByProduct = unstable_cache(
@@ -66,7 +66,7 @@ const inquiriesByProduct = unstable_cache(
     return ((data ?? []) as Inquiry[]).map((q) => (q.is_secret ? { ...q, title: "비밀글입니다", body: "", answer: q.answer ? "" : null } : q));
   },
   ["inquiries-by-product"],
-  { tags: [SHOP_CACHE_TAG], revalidate: 600 },
+  { tags: [SHOP_CACHE_TAG], revalidate: 300 },
 );
 
 async function getSiteSettings(): Promise<SiteSettings> {

@@ -21,9 +21,12 @@ async function selectAll<T>(table: string, order: string): Promise<T[]> {
   return out;
 }
 
-/** 테이블 단위로 캐시 (항목당 용량 제한을 피하기 위해 나눔) */
+/**
+ * 테이블 단위로 캐시 (항목당 용량 제한을 피하기 위해 나눔)
+ * 관리자 저장 시에는 즉시 갱신되고, DB를 직접 고친 경우에도 최대 5분 안에 반영됩니다.
+ */
 const cachedTable = <T,>(table: string, order = "id") =>
-  unstable_cache(() => selectAll<T>(table, order), ["tbl", table], { tags: [SHOP_CACHE_TAG], revalidate: 3600 });
+  unstable_cache(() => selectAll<T>(table, order), ["tbl", table], { tags: [SHOP_CACHE_TAG], revalidate: 300 });
 
 export const tables = {
   brands: cachedTable<CatalogData["brands"][number]>("brands", "display_order"),
