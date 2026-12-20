@@ -134,8 +134,8 @@ function EventCard({ banner: b, priority }: { banner: Banner; priority: boolean 
           </div>
         </div>
         {b.image_url && (
-          <div className="relative -mx-4 min-h-0 md:mx-0 md:my-8">
-            <Image src={b.image_url} alt="" fill priority={priority} sizes="(min-width:1600px) 800px, (min-width:768px) 52vw, 100vw" className="object-cover" />
+          <div className="relative -mx-4 min-h-0 md:mx-0">
+            <Image src={b.image_url} alt="" fill priority={priority} sizes="(min-width:1600px) 800px, (min-width:768px) 52vw, 100vw" className="object-cover [mask-image:linear-gradient(to_bottom,transparent,black_14%)] md:[mask-image:linear-gradient(to_right,transparent,black_18%,black_90%,transparent)]" />
           </div>
         )}
       </div>
