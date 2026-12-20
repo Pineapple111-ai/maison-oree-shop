@@ -181,7 +181,7 @@ export default async function ProductPage({ params }: Props) {
         <section>
           <div className="flex items-end justify-between border-b border-ink pb-3">
             <h2 id="qna" className="scroll-mt-32 text-base font-semibold">상품 문의 ({inquiries.length})</h2>
-            <InquiryButton productName={`${p.brand.name} ${p.name}`} />
+            <InquiryButton productId={p.id} productName={`${p.brand.name} ${p.name}`} />
           </div>
           {inquiries.length ? (
             <ul className="divide-y divide-line">

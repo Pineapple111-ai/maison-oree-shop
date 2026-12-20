@@ -29,6 +29,12 @@ export const siteSettings: SiteSettings = {
     carrier: "CJ대한통운",
     lead_time: "결제 완료 후 2–5 영업일",
   },
+  payment: {
+    bank_name: "우리은행",
+    account_no: "1002-226-885044",
+    account_holder: "럭스샵",
+    due_days: 3,
+  },
   business: {
     company: "(주)럭스샵 (개발용 예시)",
     ceo: "홍길동",

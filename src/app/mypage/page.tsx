@@ -1,16 +1,15 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { account } from "@/lib/data";
 import { ORDER_STATUS_LABELS } from "@/lib/constants";
-import { formatPrice } from "@/lib/format";
 import { OrderList } from "@/components/account/order-list";
-import { Button } from "@/components/ui/button";
 
 const GRADE: Record<string, string> = { basic: "BASIC", silver: "SILVER", gold: "GOLD", vip: "VIP" };
 
 export default async function MypageHome() {
   const user = await account.getCurrentUser();
-  if (!user) return <div className="py-20 text-center"><Button asChild><Link href="/login">로그인</Link></Button></div>;
-  const [orders, coupons] = await Promise.all([account.getOrders(user.id), account.getCoupons(user.id)]);
+  if (!user) redirect("/login?next=/mypage");
+  const orders = await account.getOrders(user.id);
   const counts = (["pending_payment", "preparing", "shipping", "delivered"] as const).map((s) => [s, orders.filter((o) => o.status === s).length] as const);
   return (
     <div className="space-y-10">
@@ -18,8 +17,8 @@ export default async function MypageHome() {
         <p className="font-display text-sm tracking-[0.2em] text-champagne">{GRADE[user.grade]} MEMBER</p>
         <p className="mt-2 text-xl">{user.name}님, 안녕하세요.</p>
         <dl className="mt-6 grid grid-cols-2 gap-4 text-sm md:max-w-sm">
-          <div><dt className="text-white/60">적립금</dt><dd className="mt-1 text-lg">{formatPrice(user.points)}</dd></div>
-          <div><dt className="text-white/60">쿠폰</dt><dd className="mt-1 text-lg">{coupons.length}장</dd></div>
+          <div><dt className="text-white/60">이메일</dt><dd className="mt-1 truncate">{user.email}</dd></div>
+          <div><dt className="text-white/60">전체 주문</dt><dd className="mt-1 text-lg">{orders.length}건</dd></div>
         </dl>
       </section>
       <section>

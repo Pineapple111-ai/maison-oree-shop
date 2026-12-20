@@ -62,7 +62,7 @@ export interface ContentRepository {
   getRecentReviews(limit: number): Promise<Review[]>;
 }
 
-/** 인증 연동 전: 개발용 Mock 회원을 돌려줍니다. Supabase Auth 연동 시 세션 기반으로 교체. */
+/** 회원 정보. Supabase 사용 시 로그인 세션 기준, Mock 사용 시 개발용 회원. */
 export interface AccountRepository {
   getCurrentUser(): Promise<User | null>;
   getAddresses(userId: string): Promise<Address[]>;
@@ -77,7 +77,8 @@ export interface CreateOrderInput {
   orderer: { name: string; phone: string; email: string };
   shipping: { recipient: string; phone: string; zipcode: string; address1: string; address2: string; memo: string };
   couponCode: string | null;
-  paymentMethod: string;
+  /** 무통장입금 입금자명 */
+  depositorName: string;
 }
 
 export type CreateOrderResult =

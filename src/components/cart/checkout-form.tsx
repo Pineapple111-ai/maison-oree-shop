@@ -11,18 +11,12 @@ import { useHydrated } from "@/hooks/use-hydrated";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, Input, Select } from "@/components/ui/input";
-import { DevNotice, EmptyState, Skeleton } from "@/components/ui/misc";
+import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { formatPhone, formatPrice, isValidPhone } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Summary, useCartTotals } from "./cart-view";
 
-const PAYMENT_METHODS = [
-  { value: "card", label: "신용카드" },
-  { value: "bank", label: "무통장입금" },
-  { value: "easy", label: "간편결제" },
-];
-
-export function CheckoutForm({ shipping, user, addresses, coupons }: { shipping: SiteSettings["shipping"]; user: User | null; addresses: Address[]; coupons: Coupon[] }) {
+export function CheckoutForm({ shipping, bank, user, addresses, coupons }: { shipping: SiteSettings["shipping"]; bank: SiteSettings["payment"]; user: User | null; addresses: Address[]; coupons: Coupon[] }) {
   const hydrated = useHydrated();
   const lines = useCart((s) => s.lines);
   const removeLines = useCart((s) => s.remove);
@@ -36,7 +30,7 @@ export function CheckoutForm({ shipping, user, addresses, coupons }: { shipping:
   const [ship, setShip] = useState({ recipient: def?.recipient ?? "", phone: def?.phone ?? "", zipcode: def?.zipcode ?? "", address1: def?.address1 ?? "", address2: def?.address2 ?? "", memo: "" });
   const [sameAsOrderer, setSame] = useState(false);
   const [couponCode, setCoupon] = useState("");
-  const [payment, setPayment] = useState("card");
+  const [depositor, setDepositor] = useState("");
   const [agree, setAgree] = useState(false);
 
   const coupon = coupons.find((c) => c.code === couponCode);
@@ -53,14 +47,14 @@ export function CheckoutForm({ shipping, user, addresses, coupons }: { shipping:
     setError(null);
     const recipient = sameAsOrderer ? { ...ship, recipient: orderer.name, phone: orderer.phone } : ship;
     if (!isValidPhone(orderer.phone) || !isValidPhone(recipient.phone)) return setError("휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.");
-    if (!agree) return setError("주문 내용 확인 및 결제 진행에 동의해 주세요.");
+    if (!agree) return setError("주문 내용 확인 및 구매에 동의해 주세요.");
     start(async () => {
       const res = await createOrderAction({
         items: t.selected.map((l) => ({ productId: l.productId, variantId: l.variantId, quantity: l.quantity })),
         orderer,
         shipping: recipient,
         couponCode: coupon ? coupon.code : null,
-        paymentMethod: payment,
+        depositorName: depositor.trim() || orderer.name.trim(),
       });
       if (!res.ok) return setError(res.error);
       removeLines(t.selected.map((l) => l.key));
@@ -119,7 +113,7 @@ export function CheckoutForm({ shipping, user, addresses, coupons }: { shipping:
                 <Field label="휴대폰" required><Input required inputMode="numeric" placeholder="010-0000-0000" value={ship.phone} onChange={(e) => setShip({ ...ship, phone: formatPhone(e.target.value) })} /></Field>
               </>
             )}
-            <Field label="우편번호" required hint="주소 검색 API(카카오 우편번호 등)는 추후 연동">
+            <Field label="우편번호" required >
               <Input required inputMode="numeric" maxLength={5} value={ship.zipcode} onChange={(e) => setShip({ ...ship, zipcode: e.target.value.replace(/\D/g, "") })} />
             </Field>
             <Field label="주소" required><Input required value={ship.address1} onChange={(e) => setShip({ ...ship, address1: e.target.value })} /></Field>
@@ -135,7 +129,7 @@ export function CheckoutForm({ shipping, user, addresses, coupons }: { shipping:
           </div>
         </section>
 
-        <section className={section}>
+        {coupons.length > 0 && <section className={section}>
           <h2 className="mb-4 text-base font-semibold">쿠폰</h2>
           <Select value={couponCode} onChange={(e) => setCoupon(e.target.value)}>
             <option value="">쿠폰 선택 안 함</option>
@@ -145,16 +139,19 @@ export function CheckoutForm({ shipping, user, addresses, coupons }: { shipping:
               </option>
             ))}
           </Select>
-        </section>
+        </section>}
 
         <section className={section}>
           <h2 className="mb-4 text-base font-semibold">결제 수단</h2>
-          <div className="grid grid-cols-3 gap-2">
-            {PAYMENT_METHODS.map((m) => (
-              <button key={m.value} type="button" onClick={() => setPayment(m.value)} aria-pressed={payment === m.value} className={cn("h-12 border text-sm", payment === m.value ? "border-ink bg-ink text-white" : "border-line")}>{m.label}</button>
-            ))}
+          <p className="inline-flex h-12 items-center border border-ink bg-ink px-6 text-sm text-white">무통장입금</p>
+          <div className="mt-4 space-y-1 bg-ivory p-4 text-sm">
+            <p><span className="text-warmgrey">입금 계좌</span> <strong className="ml-2 font-semibold">{bank.bank_name} {bank.account_no}</strong></p>
+            <p><span className="text-warmgrey">예금주</span> <span className="ml-2">{bank.account_holder}</span></p>
+            <p className="pt-1 text-xs text-warmgrey">주문 후 {bank.due_days}일 안에 입금해 주세요. 입금이 확인되면 상품 준비를 시작합니다.</p>
           </div>
-          <DevNotice className="mt-4">결제 시스템은 아직 연동되지 않았습니다. 주문하기를 누르면 ‘결제 대기’ 상태의 주문 요청만 생성되며, 결제 완료로 처리되지 않습니다.</DevNotice>
+          <Field label="입금자명" hint="비워 두면 주문자 이름으로 표시됩니다" className="mt-4 md:max-w-xs">
+            <Input value={depositor} maxLength={30} placeholder={orderer.name || "입금자 이름"} onChange={(e) => setDepositor(e.target.value)} />
+          </Field>
         </section>
       </div>
 
@@ -162,15 +159,15 @@ export function CheckoutForm({ shipping, user, addresses, coupons }: { shipping:
         <div className="space-y-6 bg-ivory p-6 lg:sticky lg:top-36">
           <h2 className="text-base font-semibold">결제 금액</h2>
           <Summary t={t} shipping={shipping} couponDiscount={couponDiscount} />
-          <Checkbox checked={agree} onChange={(e) => setAgree(e.target.checked)} label={<span className="text-[13px]">주문 내용을 확인했으며 결제 진행에 동의합니다. (필수)</span>} />
+          <Checkbox checked={agree} onChange={(e) => setAgree(e.target.checked)} label={<span className="text-[13px]">주문 내용을 확인했으며 구매에 동의합니다. (필수)</span>} />
           <p className="text-xs text-warmgrey">최종 금액은 서버에서 재고·가격을 다시 확인한 후 확정됩니다.</p>
           {error && <p role="alert" className="text-[13px] text-sale">{error}</p>}
-          <Button type="submit" size="lg" block disabled={pending} className="hidden lg:flex">{pending ? "주문 요청 중…" : "주문하기"}</Button>
+          <Button type="submit" size="lg" block disabled={pending} className="hidden lg:flex">{pending ? "주문 중…" : "주문하기"}</Button>
         </div>
       </aside>
 
       <div className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white p-2.5 lg:hidden">
-        <Button type="submit" size="lg" block className="h-12" disabled={pending}>{pending ? "주문 요청 중…" : "주문하기"}</Button>
+        <Button type="submit" size="lg" block className="h-12" disabled={pending}>{pending ? "주문 중…" : "주문하기"}</Button>
       </div>
     </form>
   );
