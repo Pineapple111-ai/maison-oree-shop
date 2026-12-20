@@ -2,6 +2,8 @@
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn 스타일 컴포넌트(Radix) · Zustand · pnpm · Netlify 배포 (`netlify.toml`)
 
+운영 주소: https://luxe-shop01.netlify.app (관리자: /admin). 사이트 주소가 바뀌면 Netlify 환경변수 `NEXT_PUBLIC_SITE_URL`을 새 주소로 바꾸거나 비워 두고 다시 배포하세요. 비워 두면 Netlify 기본 주소를 자동으로 씁니다.
+
 설계 문서(레퍼런스 분석, 사이트맵, 폴더 구조, 디자인 시스템, 데이터 모델, 단계별 계획): **[docs/PLAN.md](docs/PLAN.md)**
 
 ## 실행
