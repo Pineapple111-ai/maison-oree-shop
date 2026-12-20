@@ -62,3 +62,9 @@
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* 메인 리뷰 흐르는 띠: 목록을 두 번 이어 붙여 절반만큼 이동 → 끊김 없이 반복 */
+@keyframes review-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

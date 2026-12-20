@@ -5,7 +5,7 @@ import { catalog, content } from "@/lib/data";
 import { Hero } from "@/components/home/hero";
 import { ProductSection, SectionHeading } from "@/components/product/product-section";
 import { AllProducts } from "@/components/home/all-products";
-import { ReviewBoard } from "@/components/home/review-board";
+import { ReviewMarquee } from "@/components/home/review-marquee";
 import { RecentlyViewedRail } from "@/components/product/recently-viewed";
 import { JsonLd } from "@/components/common/json-ld";
 import { SITE_URL } from "@/lib/site";
@@ -120,9 +120,16 @@ async function renderSection(s: HomepageSection) {
       });
       if (!rows.length) return null;
       return (
-        <section key={s.id} className="container-x py-10 md:py-16">
-          <SectionHeading titleEn={s.title_en} title={s.title} href={s.view_all_url} hrefLabel="리뷰 더보기" />
-          <ReviewBoard rows={rows} />
+        <section key={s.id} className="py-10 md:py-16">
+          <div className="container-x">
+            <SectionHeading titleEn={s.title_en} title={s.title} href={s.view_all_url} hrefLabel="리뷰 더보기" />
+          </div>
+          <ReviewMarquee rows={rows} />
+          {s.view_all_url && (
+            <div className="container-x mt-6 text-center md:hidden">
+              <Link href={s.view_all_url} className="inline-flex h-10 items-center border border-line px-5 text-[12px] text-charcoal">리뷰 더보기</Link>
+            </div>
+          )}
         </section>
       );
     }
