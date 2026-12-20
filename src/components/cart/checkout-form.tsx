@@ -11,6 +11,7 @@ import { useHydrated } from "@/hooks/use-hydrated";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, Input, Select } from "@/components/ui/input";
+import { AddressFields } from "@/components/form/address-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { formatPhone, formatPrice, isValidPhone } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -47,6 +48,7 @@ export function CheckoutForm({ shipping, bank, user, addresses, coupons }: { shi
     setError(null);
     const recipient = sameAsOrderer ? { ...ship, recipient: orderer.name, phone: orderer.phone } : ship;
     if (!isValidPhone(orderer.phone) || !isValidPhone(recipient.phone)) return setError("휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.");
+    if (!recipient.zipcode.trim() || !recipient.address1.trim()) return setError("주소 검색으로 배송지 주소를 입력해 주세요.");
     if (!agree) return setError("주문 내용 확인 및 구매에 동의해 주세요.");
     start(async () => {
       const res = await createOrderAction({
@@ -113,11 +115,7 @@ export function CheckoutForm({ shipping, bank, user, addresses, coupons }: { shi
                 <Field label="휴대폰" required><Input required inputMode="numeric" placeholder="010-0000-0000" value={ship.phone} onChange={(e) => setShip({ ...ship, phone: formatPhone(e.target.value) })} /></Field>
               </>
             )}
-            <Field label="우편번호" required >
-              <Input required inputMode="numeric" maxLength={5} value={ship.zipcode} onChange={(e) => setShip({ ...ship, zipcode: e.target.value.replace(/\D/g, "") })} />
-            </Field>
-            <Field label="주소" required><Input required value={ship.address1} onChange={(e) => setShip({ ...ship, address1: e.target.value })} /></Field>
-            <Field label="상세 주소" className="md:col-span-2"><Input value={ship.address2} onChange={(e) => setShip({ ...ship, address2: e.target.value })} /></Field>
+            <AddressFields value={ship} onChange={(a) => setShip((prev) => ({ ...prev, ...a }))} />
             <Field label="배송 메모" className="md:col-span-2">
               <Select value={ship.memo} onChange={(e) => setShip({ ...ship, memo: e.target.value })}>
                 <option value="">선택 안 함</option>
