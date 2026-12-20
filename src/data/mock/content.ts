@@ -22,10 +22,10 @@ export const collections: Collection[] = [
   { id: "col_rec", slug: "recommended", kind: "system", title: "추천 상품", title_en: "EDITOR'S PICK", subtitle: "에디터가 고른 데일리 필수 아이템", description: null, cover_image_url: null, rule: "recommended", starts_at: null, ends_at: null, is_active: true, display_order: 2 },
   { id: "col_sale", slug: "sale", kind: "system", title: "세일", title_en: "SALE", subtitle: "최대 50% 특별가", description: null, cover_image_url: null, rule: "sale", starts_at: null, ends_at: null, is_active: true, display_order: 3 },
   { id: "col_unisex", slug: "unisex", kind: "system", title: "남녀공용", title_en: "UNISEX", subtitle: "성별 구분 없이 함께 입는 아이템", description: null, cover_image_url: null, rule: "unisex", starts_at: null, ends_at: null, is_active: true, display_order: 4 },
-  { id: "col_resort", slug: "resort-edit", kind: "exhibition", title: "리조트 에디트", title_en: "RESORT EDIT", subtitle: "린넨과 실크, 여행을 위한 가벼운 스타일", description: "휴양지와 도심 어디서나 어울리는 가볍고 산뜻한 아이템을 모았습니다.", cover_image_url: "/images/site/col-resort.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 5 },
-  { id: "col_pastel", slug: "soft-neutrals", kind: "exhibition", title: "소프트 뉴트럴", title_en: "SOFT NEUTRALS", subtitle: "아이보리와 베이지, 부드러운 톤의 데일리 룩", description: "계절에 상관없이 손이 가는 밝은 뉴트럴 컬러 아이템입니다.", cover_image_url: "/images/site/col-pastel.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 6 },
-  { id: "col_gift", slug: "gift-edit", kind: "exhibition", title: "기프트 에디트", title_en: "GIFT EDIT", subtitle: "소중한 사람을 위한 선물 제안", description: "지갑, 스카프, 주얼리 등 선물하기 좋은 아이템을 모았습니다.", cover_image_url: "/images/site/col-gift.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 7 },
-  { id: "col_bags", slug: "signature-bags", kind: "exhibition", title: "시그니처 백", title_en: "SIGNATURE BAGS", subtitle: "장인의 손끝에서 완성된 가죽 가방", description: "오래 들수록 멋이 깊어지는 카프스킨 가방 컬렉션.", cover_image_url: "/images/site/col-bags.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 8 },
+  { id: "col_resort", slug: "resort-edit", kind: "exhibition", title: "리조트 에디트", title_en: "RESORT EDIT", subtitle: "린넨과 실크, 여행을 위한 가벼운 스타일", description: "휴양지와 도심 어디서나 어울리는 가볍고 산뜻한 아이템을 모았습니다.", cover_image_url: "/images/site2/cat-shoes.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 5 },
+  { id: "col_pastel", slug: "soft-neutrals", kind: "exhibition", title: "소프트 뉴트럴", title_en: "SOFT NEUTRALS", subtitle: "아이보리와 베이지, 부드러운 톤의 데일리 룩", description: "계절에 상관없이 손이 가는 밝은 뉴트럴 컬러 아이템입니다.", cover_image_url: "/images/site2/cat-clothing.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 6 },
+  { id: "col_gift", slug: "gift-edit", kind: "exhibition", title: "기프트 에디트", title_en: "GIFT EDIT", subtitle: "소중한 사람을 위한 선물 제안", description: "지갑, 스카프, 주얼리 등 선물하기 좋은 아이템을 모았습니다.", cover_image_url: "/images/site2/cat-accessories.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 7 },
+  { id: "col_bags", slug: "signature-bags", kind: "exhibition", title: "시그니처 백", title_en: "SIGNATURE BAGS", subtitle: "장인의 손끝에서 완성된 가죽 가방", description: "오래 들수록 멋이 깊어지는 카프스킨 가방 컬렉션.", cover_image_url: "/images/site2/cat-bags.webp", rule: "manual", starts_at: null, ends_at: null, is_active: true, display_order: 8 },
 ];
 
 const { products } = mockProducts;
@@ -182,12 +182,12 @@ export const popularKeywords = ["캐시미어 코트", "숄더백", "로퍼", "�
 
 /** 메인 카테고리 바로가기 (관리자에서 편집 가능하도록 데이터로 분리) */
 export const categoryShortcuts = [
-  { label: "남성", label_en: "MEN", href: "/category/men", image_url: "/images/site/cat-men.webp" },
-  { label: "여성", label_en: "WOMEN", href: "/category/women", image_url: "/images/site/cat-women.webp" },
-  { label: "의류", label_en: "CLOTHING", href: "/shop/clothing", image_url: "/images/site/cat-clothing.webp" },
-  { label: "가방", label_en: "BAGS", href: "/shop/bags", image_url: "/images/site/cat-bags.webp" },
-  { label: "신발", label_en: "SHOES", href: "/shop/shoes", image_url: "/images/site/cat-shoes.webp" },
-  { label: "액세서리", label_en: "ACCESSORIES", href: "/shop/accessories", image_url: "/images/site/cat-accessories.webp" },
-  { label: "신상품", label_en: "NEW", href: "/collections/new", image_url: "/images/site/cat-new.webp" },
-  { label: "세일", label_en: "SALE", href: "/collections/sale", image_url: "/images/site/cat-sale.webp" },
+  { label: "남성", label_en: "MEN", href: "/category/men", image_url: "/images/site2/cat-watches.webp" },
+  { label: "여성", label_en: "WOMEN", href: "/category/women", image_url: "/images/site2/cat-accessories.webp" },
+  { label: "의류", label_en: "CLOTHING", href: "/shop/clothing", image_url: "/images/site2/cat-clothing.webp" },
+  { label: "가방", label_en: "BAGS", href: "/shop/bags", image_url: "/images/site2/cat-bags.webp" },
+  { label: "신발", label_en: "SHOES", href: "/shop/shoes", image_url: "/images/site2/cat-shoes.webp" },
+  { label: "액세서리", label_en: "ACCESSORIES", href: "/shop/accessories", image_url: "/images/site2/cat-wallets.webp" },
+  { label: "신상품", label_en: "NEW", href: "/collections/new", image_url: "/images/site2/brand-bg-4.webp" },
+  { label: "세일", label_en: "SALE", href: "/collections/sale", image_url: "/images/site2/brand-bg-2.webp" },
 ];

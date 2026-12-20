@@ -37,7 +37,7 @@ export async function getNavigation(): Promise<NavigationData> {
   ]);
 
   /** 카테고리별 메뉴: 첫 열은 세부 분류, 나머지 열은 해당 상품이 있는 브랜드 */
-  const menuOf = async (key: string, label: string, href: string, group: ProductGroup, leaf: string[] | undefined, sub: NavLink[]): Promise<NavItem> => {
+  const menuOf = async (key: string, label: string, href: string, group: ProductGroup, leaf: string[] | undefined, sub: NavLink[], image?: string): Promise<NavItem> => {
     const res = await catalog.listProducts({ group: [group], leaf, pageSize: 1 });
     const join = href.includes("?") ? "&" : "?";
     const brandLinks = [...res.facets.brand].sort((a, b) => a.label.localeCompare(b.label)).map((f) => ({ label: f.label, href: `${href}${join}brand=${f.value}` }));
@@ -45,7 +45,7 @@ export async function getNavigation(): Promise<NavigationData> {
     const brandCols: NavColumn[] = [0, 1, 2]
       .map((i) => ({ title: i === 0 ? "브랜드" : "", href, links: brandLinks.slice(i * per, (i + 1) * per) }))
       .filter((c) => c.links.length);
-    return { key, label, href, columns: [{ title: label, href, links: [{ label: `${label} 전체`, href }, ...sub] }, ...brandCols] };
+    return { key, label, href, columns: [{ title: label, href, links: [{ label: `${label} 전체`, href }, ...sub] }, ...brandCols], feature: image ? { image, title: `${label} 전체 보기`, href } : undefined };
   };
   const leavesOf = (group: ProductGroup, exclude: string[] = []) => {
     const seen = new Map<string, string>();
@@ -67,12 +67,12 @@ export async function getNavigation(): Promise<NavigationData> {
   const items: NavItem[] = [
     { key: "brand", label: "BRAND", href: "/brands", columns: brandColumns },
     ...(await Promise.all([
-      menuOf("clothing", "의류", "/shop/clothing", "clothing", undefined, [...genderLinks("clothing"), ...leavesOf("clothing")]),
-      menuOf("bags", "가방", "/shop/bags", "bags", undefined, [...genderLinks("bags"), ...leavesOf("bags")]),
-      menuOf("wallets", "지갑", "/shop/accessories?type=wallets,card-wallets", "accessories", WALLETS, leavesOf("accessories").filter((l) => WALLETS.some((w) => l.href.endsWith(`=${w}`)))),
-      menuOf("shoes", "신발", "/shop/shoes", "shoes", undefined, [...genderLinks("shoes"), ...leavesOf("shoes")]),
-      menuOf("accessories", "악세사리", "/shop/accessories", "accessories", undefined, leavesOf("accessories", [...WALLETS, ...WATCHES])),
-      menuOf("watches", "시계", "/shop/accessories?type=watches", "accessories", WATCHES, genderLinks("accessories").map((l) => ({ label: l.label.replace("액세서리", "시계"), href: `${l.href}&type=watches` }))),
+      menuOf("clothing", "의류", "/shop/clothing", "clothing", undefined, [...genderLinks("clothing"), ...leavesOf("clothing")], "/images/site2/cat-clothing.webp"),
+      menuOf("bags", "가방", "/shop/bags", "bags", undefined, [...genderLinks("bags"), ...leavesOf("bags")], "/images/site2/cat-bags.webp"),
+      menuOf("wallets", "지갑", "/shop/accessories?type=wallets,card-wallets", "accessories", WALLETS, leavesOf("accessories").filter((l) => WALLETS.some((w) => l.href.endsWith(`=${w}`))), "/images/site2/cat-wallets.webp"),
+      menuOf("shoes", "신발", "/shop/shoes", "shoes", undefined, [...genderLinks("shoes"), ...leavesOf("shoes")], "/images/site2/cat-shoes.webp"),
+      menuOf("accessories", "악세사리", "/shop/accessories", "accessories", undefined, leavesOf("accessories", [...WALLETS, ...WATCHES]), "/images/site2/cat-accessories.webp"),
+      menuOf("watches", "시계", "/shop/accessories?type=watches", "accessories", WATCHES, genderLinks("accessories").map((l) => ({ label: l.label.replace("액세서리", "시계"), href: `${l.href}&type=watches` })), "/images/site2/cat-watches.webp"),
     ])),
   ];
 

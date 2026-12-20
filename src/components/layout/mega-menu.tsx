@@ -53,7 +53,7 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
 
       {active?.columns && (
         <div className="absolute inset-x-0 top-full border-t border-b border-line bg-white" onMouseEnter={() => enter(active.key)}>
-          <div className={cn("container-x grid gap-12 py-9", active.feature ? "grid-cols-[1fr_260px]" : "grid-cols-1")}>
+          <div className={cn("container-x grid gap-12 py-9", active.feature ? "grid-cols-[1fr_240px]" : "grid-cols-1")}>
             <div className="grid grid-cols-4 gap-x-10 gap-y-8">
               {active.columns.map((col, i) => (
                 <div key={`${col.title}-${i}`}>
@@ -74,8 +74,8 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
             </div>
             {active.feature && (
               <Link href={active.feature.href} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
-                  <Image src={active.feature.image} alt="" fill sizes="260px" className="object-cover" />
+                <div className="relative aspect-square overflow-hidden bg-ivory">
+                  <Image src={active.feature.image} alt="" fill sizes="240px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <p className="mt-3 text-[13px] font-medium group-hover:underline">{active.feature.title} →</p>
               </Link>
