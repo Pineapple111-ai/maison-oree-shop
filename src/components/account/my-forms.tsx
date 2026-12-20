@@ -6,6 +6,7 @@ import { addAddressAction, updateProfileAction, type MyResult } from "@/app/mypa
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, Input } from "@/components/ui/input";
+import { AddressFields, type AddressValue } from "@/components/form/address-fields";
 import { formatPhone } from "@/lib/format";
 
 function Result({ r }: { r: MyResult | null }) {
@@ -31,9 +32,10 @@ export function ProfileForm({ user }: { user: User }) {
 
 export function AddressForm() {
   const [open, setOpen] = useState(false);
+  const [addr, setAddr] = useState<AddressValue>({ zipcode: "", address1: "", address2: "" });
   const [r, action, pending] = useActionState(async (prev: MyResult | null, f: FormData) => {
     const res = await addAddressAction(prev, f);
-    if (res.ok) setOpen(false);
+    if (res.ok) { setOpen(false); setAddr({ zipcode: "", address1: "", address2: "" }); }
     return res;
   }, null);
   const [phone, setPhone] = useState("");
@@ -49,9 +51,7 @@ export function AddressForm() {
         <Field label="배송지 이름" hint="예: 집, 회사"><Input name="label" maxLength={20} /></Field>
         <Field label="받는 분" required><Input name="recipient" required maxLength={30} /></Field>
         <Field label="휴대폰" required><Input name="phone" value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} inputMode="numeric" placeholder="010-0000-0000" required /></Field>
-        <Field label="우편번호" required><Input name="zipcode" inputMode="numeric" maxLength={5} required /></Field>
-        <Field label="주소" required className="md:col-span-2"><Input name="address1" required maxLength={120} /></Field>
-        <Field label="상세 주소" className="md:col-span-2"><Input name="address2" maxLength={120} /></Field>
+        <AddressFields value={addr} onChange={setAddr} names={{ zipcode: "zipcode", address1: "address1", address2: "address2" }} addressClassName="md:col-span-2" />
       </div>
       <Checkbox name="is_default" label={<span className="text-[13px]">기본 배송지로 설정</span>} />
       <Result r={r} />
