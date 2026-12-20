@@ -47,7 +47,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       <PageHeader
         title="상품 관리"
         desc={`총 ${total.toLocaleString()}개`}
-        actions={<><LinkButton href="/admin/products/import" variant="outline">CSV 일괄 등록</LinkButton><LinkButton href="/admin/products/new">+ 상품 등록</LinkButton></>}
+        actions={<><LinkButton href="/admin/products/prices" variant="outline">엑셀 가격 수정</LinkButton><LinkButton href="/admin/products/import" variant="outline">CSV 일괄 등록</LinkButton><LinkButton href="/admin/products/new">+ 상품 등록</LinkButton></>}
       />
       <form className="mb-4 flex flex-wrap gap-2">
         <input name="q" defaultValue={sp.q} placeholder="상품명·상품코드 검색" className={inputCls + " w-full sm:w-64"} />
