@@ -8,6 +8,7 @@ import { NoticeBar } from "@/components/layout/notice-bar";
 import { Footer } from "@/components/layout/footer";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { Toast } from "@/components/layout/toast";
+import { ShopChrome } from "@/components/layout/shop-chrome";
 import "./globals.css";
 
 /** 영문 포인트 폰트: Jost (고딕 계열, Pretendard와 조화) */
@@ -54,11 +55,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
           본문 바로가기
         </a>
-        <NoticeBar items={nav.noticeBar} />
-        <Header nav={nav} siteName={settings.site_name} />
+        <ShopChrome>
+          <NoticeBar items={nav.noticeBar} />
+          <Header nav={nav} siteName={settings.site_name} />
+        </ShopChrome>
         <main id="main" className="flex-1">{children}</main>
-        <Footer settings={settings} />
-        <BottomNav />
+        <ShopChrome>
+          <Footer settings={settings} />
+          <BottomNav />
+        </ShopChrome>
         <Toast />
       </body>
     </html>

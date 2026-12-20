@@ -1,0 +1,34 @@
+"use server";
+import { adminDb } from "@/lib/admin/db";
+import { refreshShop } from "@/lib/admin/revalidate";
+import { int, str, type ActionState } from "@/lib/admin/form";
+import type { SiteSettings } from "@/types/models";
+
+/** "라벨 | 주소" 줄 목록 → 배열 */
+const pairs = (text: string) =>
+  text.split("\n").map((l) => l.split("|").map((s) => s.trim())).filter(([a, b]) => a && b).map(([label, url]) => ({ label, url }));
+
+export async function saveSettings(_: ActionState, f: FormData): Promise<ActionState> {
+  const { db } = await adminDb(["owner", "manager"]);
+  const site: SiteSettings = {
+    site_name: str(f, "site_name"),
+    site_name_ko: str(f, "site_name_ko"),
+    tagline: str(f, "tagline"),
+    cs: { phone: str(f, "cs_phone"), email: str(f, "cs_email"), hours: str(f, "cs_hours"), lunch: str(f, "cs_lunch"), closed: str(f, "cs_closed"), channels: pairs(str(f, "cs_channels")) },
+    shipping: { base_fee: int(f, "base_fee"), free_threshold: int(f, "free_threshold"), remote_area_fee: int(f, "remote_area_fee"), carrier: str(f, "carrier"), lead_time: str(f, "lead_time") },
+    business: { company: str(f, "company"), ceo: str(f, "ceo"), registration_no: str(f, "registration_no"), mail_order_no: str(f, "mail_order_no"), address: str(f, "address"), privacy_officer: str(f, "privacy_officer") },
+    social: pairs(str(f, "social")),
+  };
+  if (!site.site_name) return { ok: false, message: "쇼핑몰 이름을 입력해 주세요." };
+  const keywords = str(f, "keywords").split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
+  const shortcuts = str(f, "shortcuts").split("\n").map((l) => l.split("|").map((s) => s.trim())).filter((p) => p[0] && p[2])
+    .map(([label, label_en, href, image_url]) => ({ label, label_en: label_en ?? "", href, image_url: image_url ?? "" }));
+  const { error } = await db.from("site_settings").upsert([
+    { key: "site", value: site },
+    { key: "popular_keywords", value: keywords },
+    { key: "category_shortcuts", value: shortcuts },
+  ]);
+  if (error) return { ok: false, message: error.message };
+  refreshShop();
+  return { ok: true, message: "저장했습니다. 쇼핑몰에 바로 반영됩니다." };
+}
