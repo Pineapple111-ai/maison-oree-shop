@@ -8,7 +8,7 @@ import type { SiteSettings } from "@/types/models";
 export const siteSettings: SiteSettings = {
   site_name: "LUXE SHOP",
   site_name_ko: "럭스샵",
-  logo_url: "",
+  logo_url: "/images/brand/logo-black.svg",
   tagline: "Curated Luxury, Considered Living",
   brand_color: "#FF4D00",
   cs: {

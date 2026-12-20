@@ -14,7 +14,7 @@ export function Logo({ name, logoUrl, className }: { name: string; logoUrl?: str
       aria-label={`${name} 홈`}
     >
       {logoUrl ? (
-        <Image src={logoUrl} alt={name} width={360} height={90} priority unoptimized={logoUrl.startsWith("https://")} className="h-7 w-auto md:h-10" />
+        <Image src={logoUrl} alt={name} width={360} height={90} priority unoptimized={logoUrl.startsWith("https://") || logoUrl.endsWith(".svg")} className="h-[26px] w-auto md:h-10" />
       ) : (
         name
       )}

@@ -28,7 +28,7 @@ export default async function SettingsPage() {
             {t("site_name", "쇼핑몰 이름 (영문)", s.site_name)}
             {t("site_name_ko", "쇼핑몰 이름 (한글)", s.site_name_ko)}
             {t("tagline", "한 줄 소개", s.tagline)}
-            {t("logo_url", "로고 이미지 경로", s.logo_url ?? "", "비워두면 쇼핑몰 이름(영문)을 굵은 글자 로고로 표시합니다. 예: /images/site/logo.png")}
+            {t("logo_url", "로고 이미지 경로", s.logo_url ?? "", "기본: /images/brand/logo-black.svg · 비워두면 쇼핑몰 이름(영문)을 굵은 글자 로고로 표시합니다.")}
             {t("brand_color", "브랜드 포인트 컬러", s.brand_color ?? "#FF4D00", "#RRGGBB 형식. SALE 배지·할인율·강조 표시에만 쓰입니다.")}
           </div>
         </Card>

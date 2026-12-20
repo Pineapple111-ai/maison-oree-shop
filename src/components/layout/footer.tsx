@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { SiteSettings } from "@/types/models";
 
@@ -55,7 +56,14 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             상호 {business.company} · 대표 {business.ceo} · 사업자등록번호 {business.registration_no} · 통신판매업신고 {business.mail_order_no}
             <br />주소 {business.address} · 개인정보보호책임자 {business.privacy_officer} · 이메일 {cs.email}
           </p>
-          <p className="mt-4 font-display font-bold tracking-[0.08em] text-charcoal">© {settings.site_name}</p>
+          {settings.logo_url ? (
+            <div className="mt-5 flex items-center gap-3">
+              <Image src={settings.logo_url} alt={settings.site_name} width={340} height={50} unoptimized={settings.logo_url.endsWith(".svg") || settings.logo_url.startsWith("https://")} className="h-6 w-auto" />
+              <span className="text-[12px] text-warmgrey">© {settings.site_name}</span>
+            </div>
+          ) : (
+            <p className="mt-4 font-display font-bold tracking-[0.08em] text-charcoal">© {settings.site_name}</p>
+          )}
         </div>
       </div>
     </footer>
