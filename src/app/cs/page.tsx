@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { content } from "@/lib/data";
 import { formatDate } from "@/lib/format";
+import { isRealInfo } from "@/lib/site-info";
 
 export default async function CsHome() {
   const [settings, notices, faqs] = await Promise.all([content.getSiteSettings(), content.getNotices(1, 5), content.getFaqs()]);
@@ -10,12 +11,12 @@ export default async function CsHome() {
       <section className="grid gap-6 bg-ivory p-6 md:grid-cols-2 md:p-8">
         <div>
           <p className="eyebrow">Customer Center</p>
-          <a href={`tel:${cs.phone}`} className="mt-2 block font-display text-4xl">{cs.phone}</a>
+          {isRealInfo(cs.phone) && <a href={`tel:${cs.phone}`} className="mt-2 block font-display text-4xl">{cs.phone}</a>}
           <p className="mt-3 text-sm leading-6 text-charcoal">{cs.hours}<br />{cs.lunch}<br />{cs.closed}</p>
         </div>
         <div className="flex flex-col justify-end gap-2">
-          {cs.channels.map((c) => <Link key={c.label} href={c.url} className="flex h-12 items-center justify-center border border-ink bg-white text-sm">{c.label}</Link>)}
-          <a href={`mailto:${cs.email}`} className="flex h-12 items-center justify-center border border-line bg-white text-sm">이메일 문의 · {cs.email}</a>
+          {cs.channels.filter((c) => !c.url.startsWith("#")).map((c) => <Link key={c.label} href={c.url} className="flex h-12 items-center justify-center border border-ink bg-white text-sm">{c.label}</Link>)}
+          {isRealInfo(cs.email) && <a href={`mailto:${cs.email}`} className="flex h-12 items-center justify-center border border-line bg-white text-sm">이메일 문의 · {cs.email}</a>}
         </div>
       </section>
       <section>
