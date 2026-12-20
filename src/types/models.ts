@@ -291,6 +291,10 @@ export interface Order {
   coupon_id: ID | null;
   points_used: number;
   payment_method: string | null;
+  /** 무통장입금 입금자명 */
+  depositor_name?: string | null;
+  /** 무통장입금 기한 */
+  payment_due_at?: string | null;
   carrier: string | null;
   tracking_no: string | null;
   created_at: ISODateString;
@@ -398,6 +402,14 @@ export interface SiteSettings {
     privacy_officer: string;
   };
   social: { label: string; url: string }[];
+  /** 무통장입금 계좌 */
+  payment: {
+    bank_name: string;
+    account_no: string;
+    account_holder: string;
+    /** 주문 후 입금 기한 (일) */
+    due_days: number;
+  };
   /** 브랜드 포인트 컬러 (#RRGGBB). SALE 배지·할인율·강조에만 사용 */
   brand_color?: string;
 }

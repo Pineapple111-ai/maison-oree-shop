@@ -8,6 +8,8 @@ import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { useUI } from "@/stores/ui";
 import { normalize } from "@/lib/search/normalize";
 import { cn } from "@/lib/utils";
+import { useSignedIn } from "@/hooks/use-signed-in";
+import { signOutAction } from "@/lib/auth/actions";
 
 type Tab = "category" | "brand";
 
@@ -29,6 +31,7 @@ export function MobileMenu({ nav }: { nav: NavigationData }) {
   const popular = nav.brands.filter((b) => b.is_popular);
 
   const close = () => setMenuOpen(false);
+  const signedIn = useSignedIn();
 
   return (
     <Sheet open={menuOpen} onOpenChange={(o) => { setMenuOpen(o); if (!o) setStack(null); }}>
@@ -95,9 +98,13 @@ export function MobileMenu({ nav }: { nav: NavigationData }) {
                 </li>
               ))}
               <li className="grid grid-cols-2 gap-px bg-line text-sm">
-                {[["로그인", "/login"], ["회원가입", "/signup"], ["마이페이지", "/mypage"], ["주문조회", "/order-lookup"], ["최근 본 상품", "/recent"], ["고객센터", "/cs"]].map(([l, h]) => (
+                {(signedIn
+                  ? [["마이페이지", "/mypage"], ["주문 내역", "/mypage/orders"], ["최근 본 상품", "/recent"], ["고객센터", "/cs"]]
+                  : [["로그인", "/login"], ["회원가입", "/signup"], ["마이페이지", "/mypage"], ["주문조회", "/order-lookup"], ["최근 본 상품", "/recent"], ["고객센터", "/cs"]]
+                ).map(([l, h]) => (
                   <Link key={h} href={h} onClick={close} className="flex h-12 items-center bg-white px-5 text-charcoal">{l}</Link>
                 ))}
+                {signedIn && <form action={signOutAction} className="col-span-2 bg-white"><button type="submit" className="flex h-12 w-full items-center px-5 text-charcoal">로그아웃</button></form>}
               </li>
             </ul>
           ) : (

@@ -13,7 +13,8 @@ export default async function SettingsPage() {
   const { db } = await adminDb();
   const { data } = await db.from("site_settings").select("*");
   const get = <T,>(k: string, d: T): T => ((data ?? []).find((r) => r.key === k)?.value as T) ?? d;
-  const s = { ...defaults, ...get<Partial<SiteSettings>>("site", {}) } as SiteSettings;
+  const saved = get<Partial<SiteSettings>>("site", {});
+  const s = { ...defaults, ...saved, payment: { ...defaults.payment, ...saved.payment } } as SiteSettings;
   const keywords = get<string[]>("popular_keywords", defaultKeywords);
   const shortcuts = get("category_shortcuts", defaultShortcuts);
   const t = (name: string, label: string, value: string | number, hint?: string) => (
@@ -51,6 +52,14 @@ export default async function SettingsPage() {
             {t("remote_area_fee", "도서산간 추가 (원)", s.shipping.remote_area_fee)}
             {t("carrier", "택배사", s.shipping.carrier)}
             {t("lead_time", "배송 기간 안내", s.shipping.lead_time)}
+          </div>
+        </Card>
+        <Card title="무통장입금 계좌" desc="주문서·주문완료·주문상세 화면에 표시됩니다.">
+          <div className="grid gap-4 md:grid-cols-4">
+            {t("bank_name", "은행", s.payment.bank_name)}
+            {t("account_no", "계좌번호", s.payment.account_no)}
+            {t("account_holder", "예금주", s.payment.account_holder)}
+            {t("due_days", "입금 기한 (주문 후 며칠)", s.payment.due_days)}
           </div>
         </Card>
         <Card title="사업자 정보 (화면 하단 표시)">

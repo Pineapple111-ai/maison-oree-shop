@@ -172,7 +172,7 @@ export const mockOrderRepository: OrderRepository = {
       recipient: s.recipient, recipient_phone: s.phone, zipcode: s.zipcode, address1: s.address1, address2: s.address2,
       delivery_memo: s.memo || null, items_amount: itemsAmount, discount_amount: discount, shipping_fee: shippingFee,
       total_amount: itemsAmount - discount + shippingFee, coupon_id: null, points_used: 0,
-      payment_method: input.paymentMethod, carrier: null, tracking_no: null, created_at: now, updated_at: now,
+      payment_method: "무통장입금", depositor_name: input.depositorName, carrier: null, tracking_no: null, created_at: now, updated_at: now,
     };
     createdOrders.set(orderNo, { order, items: items.map((i) => ({ ...i, order_id: order.id })) });
     return { ok: true, orderNo };

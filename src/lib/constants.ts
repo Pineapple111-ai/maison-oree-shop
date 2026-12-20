@@ -26,7 +26,7 @@ export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
 ];
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-  pending_payment: "결제 대기",
+  pending_payment: "입금 대기",
   paid: "결제 완료",
   preparing: "상품 준비중",
   shipping: "배송중",

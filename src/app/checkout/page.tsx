@@ -12,7 +12,7 @@ export default async function CheckoutPage() {
       <div className="container-x py-8 md:py-12">
         <h1 className="text-2xl font-semibold">주문서</h1>
       </div>
-      <CheckoutForm shipping={settings.shipping} user={user} addresses={addresses} coupons={coupons} />
+      <CheckoutForm shipping={settings.shipping} bank={settings.payment} user={user} addresses={addresses} coupons={coupons} />
     </>
   );
 }

@@ -9,6 +9,8 @@ import { useCart } from "@/stores/cart";
 import { useWishlist } from "@/stores/wishlist";
 import { useUI } from "@/stores/ui";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { useSignedIn } from "@/hooks/use-signed-in";
+import { signOutAction } from "@/lib/auth/actions";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import { MegaMenu } from "./mega-menu";
@@ -26,6 +28,7 @@ function CountBadge({ n }: { n: number }) {
 
 export function Header({ nav, siteName, logoUrl }: { nav: NavigationData; siteName: string; logoUrl?: string }) {
   const hydrated = useHydrated();
+  const signedIn = useSignedIn();
   const cartCount = useCart((s) => s.lines.length);
   const wishCount = useWishlist((s) => s.ids.length);
   const { setSearchOpen, setMenuOpen } = useUI();
@@ -54,9 +57,19 @@ export function Header({ nav, siteName, logoUrl }: { nav: NavigationData; siteNa
       {/* PC 유틸리티 바 */}
       <div className="hidden border-b border-line lg:block">
         <div className="container-x flex h-9 items-center justify-end gap-5 text-[12px] text-charcoal">
-          <Link href="/signup" className="hover:text-ink">회원가입</Link>
-          <Link href="/login" className="hover:text-ink">로그인</Link>
-          <Link href="/order-lookup" className="hover:text-ink">주문조회</Link>
+          {signedIn ? (
+            <>
+              <form action={signOutAction}><button type="submit" className="hover:text-ink">로그아웃</button></form>
+              <Link href="/mypage" className="hover:text-ink">마이페이지</Link>
+              <Link href="/mypage/orders" className="hover:text-ink">주문조회</Link>
+            </>
+          ) : (
+            <>
+              <Link href="/signup" className="hover:text-ink">회원가입</Link>
+              <Link href="/login" className="hover:text-ink">로그인</Link>
+              <Link href="/order-lookup" className="hover:text-ink">주문조회</Link>
+            </>
+          )}
           <Link href="/recent" className="hover:text-ink">최근본상품</Link>
           <div className="group relative">
             <Link href="/cs" className="inline-flex h-9 items-center gap-0.5 hover:text-ink">

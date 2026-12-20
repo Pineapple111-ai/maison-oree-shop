@@ -1,14 +1,15 @@
 import "server-only";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
-import { connection } from "next/server";
-import type { Banner, Inquiry, Order, OrderItem, Review, SiteSettings } from "@/types/models";
+import type { Address, Banner, Inquiry, Order, OrderItem, Review, SiteSettings } from "@/types/models";
 import type { AccountRepository, CatalogRepository, ContentRepository, OrderRepository } from "../repositories";
 import { createCatalog } from "../core/catalog";
 import { getSetting, loadCatalogData, SHOP_CACHE_TAG, tables } from "./load";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { siteSettings as defaultSettings } from "@/data/mock/settings";
-import { categoryShortcuts as defaultShortcuts, coupons, mockAddresses, mockUser } from "@/data/mock/content";
+import { categoryShortcuts as defaultShortcuts } from "@/data/mock/content";
+import { getCustomer } from "@/lib/auth/customer";
+import { randomInt } from "node:crypto";
 import { COLORS } from "@/data/mock/products";
 import { calcShippingFee, isValidPhone } from "@/lib/format";
 
@@ -71,7 +72,7 @@ const inquiriesByProduct = unstable_cache(
 
 async function getSiteSettings(): Promise<SiteSettings> {
   const s = await getSetting<Partial<SiteSettings>>("site", defaultSettings);
-  return { ...defaultSettings, ...s, cs: { ...defaultSettings.cs, ...s.cs }, shipping: { ...defaultSettings.shipping, ...s.shipping }, business: { ...defaultSettings.business, ...s.business } };
+  return { ...defaultSettings, ...s, cs: { ...defaultSettings.cs, ...s.cs }, shipping: { ...defaultSettings.shipping, ...s.shipping }, business: { ...defaultSettings.business, ...s.business }, payment: { ...defaultSettings.payment, ...s.payment } };
 }
 
 export const supabaseContentRepository: ContentRepository = {
@@ -102,15 +103,12 @@ export const supabaseContentRepository: ContentRepository = {
   getRecentReviews: (limit) => recentReviews(limit),
 };
 
-/* ───────── 회원 (회원 로그인 연동 전: 개발용 회원 + DB 주문) ───────── */
+/* ───────── 회원 (Supabase Auth 로그인 세션) ───────── */
 export const supabaseAccountRepository: AccountRepository = {
-  async getCurrentUser() {
-    // TODO(회원 기능): Supabase Auth 회원 세션으로 교체
-    await connection();
-    return mockUser;
-  },
+  getCurrentUser: () => getCustomer(),
   async getAddresses(userId) {
-    return mockAddresses.filter((a) => a.user_id === userId);
+    const { data } = await createAdminClient().from("customer_addresses").select("*").eq("user_id", userId).order("is_default", { ascending: false }).order("created_at");
+    return (data ?? []) as Address[];
   },
   async getOrders(userId) {
     const { data } = await createAdminClient().from("orders").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(100);
@@ -124,7 +122,7 @@ export const supabaseAccountRepository: AccountRepository = {
     return { order: order as Order, items: (items ?? []) as OrderItem[] };
   },
   async getCoupons() {
-    return coupons;
+    return []; // 쿠폰 기능은 아직 운영하지 않습니다
   },
   async getInquiries(userId) {
     const { data } = await createAdminClient().from("inquiries").select("*").eq("user_id", userId).order("created_at", { ascending: false });
@@ -133,10 +131,13 @@ export const supabaseAccountRepository: AccountRepository = {
 };
 
 /* ───────── 주문 요청 ───────── */
+/** 주문번호: 날짜(YYMMDD) + 무작위 8자리 (추측 방지) */
 function makeOrderNo(): string {
   const d = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "2-digit", month: "2-digit", day: "2-digit" })
     .formatToParts(new Date()).filter((p) => p.type !== "literal").map((p) => p.value).join("");
-  return `${d}-${String(Math.floor(Math.random() * 900) + 100)}`;
+  const ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const tail = Array.from({ length: 8 }, () => ABC[randomInt(ABC.length)]).join("");
+  return `${d}-${tail}`;
 }
 
 export const supabaseOrderRepository: OrderRepository = {
@@ -176,16 +177,11 @@ export const supabaseOrderRepository: OrderRepository = {
       });
     }
 
-    let discount = 0;
-    if (input.couponCode) {
-      const c = coupons.find((x) => x.code === input.couponCode);
-      if (c && itemsAmount >= c.min_order_amount && c.expires_at >= new Date().toISOString()) {
-        discount = c.kind === "fixed" ? c.value : Math.floor((itemsAmount * c.value) / 100);
-        if (c.max_discount) discount = Math.min(discount, c.max_discount);
-      }
-    }
+    const discount = 0; // 쿠폰 기능 미운영
     const settings = await getSiteSettings();
     const shippingFee = calcShippingFee(itemsAmount - discount, settings.shipping);
+    const depositor = input.depositorName.trim() || input.orderer.name.trim();
+    const dueAt = new Date(Date.now() + Math.max(1, settings.payment.due_days) * 86_400_000).toISOString();
 
     for (let attempt = 0; attempt < 5; attempt++) {
       const orderNo = makeOrderNo();
@@ -194,7 +190,8 @@ export const supabaseOrderRepository: OrderRepository = {
         orderer_name: input.orderer.name, orderer_phone: input.orderer.phone, orderer_email: input.orderer.email,
         recipient: s.recipient, recipient_phone: s.phone, zipcode: s.zipcode, address1: s.address1, address2: s.address2,
         delivery_memo: s.memo || null, items_amount: itemsAmount, discount_amount: discount, shipping_fee: shippingFee,
-        total_amount: itemsAmount - discount + shippingFee, payment_method: input.paymentMethod,
+        total_amount: itemsAmount - discount + shippingFee, payment_method: "무통장입금",
+        depositor_name: depositor.slice(0, 30), payment_due_at: dueAt,
       }).select("id").single();
       if (error?.code === "23505") continue; // 주문번호 중복 → 다시 생성
       if (error || !order) return { ok: false, error: "주문 저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요." };

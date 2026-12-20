@@ -19,9 +19,12 @@ export async function saveSettings(_: ActionState, f: FormData): Promise<ActionS
     shipping: { base_fee: int(f, "base_fee"), free_threshold: int(f, "free_threshold"), remote_area_fee: int(f, "remote_area_fee"), carrier: str(f, "carrier"), lead_time: str(f, "lead_time") },
     business: { company: str(f, "company"), ceo: str(f, "ceo"), registration_no: str(f, "registration_no"), mail_order_no: str(f, "mail_order_no"), address: str(f, "address"), privacy_officer: str(f, "privacy_officer") },
     social: pairs(str(f, "social")),
+    payment: { bank_name: str(f, "bank_name"), account_no: str(f, "account_no"), account_holder: str(f, "account_holder"), due_days: int(f, "due_days") },
     brand_color: str(f, "brand_color").toUpperCase(),
   };
   if (!site.site_name) return { ok: false, message: "쇼핑몰 이름을 입력해 주세요." };
+  if (!site.payment.bank_name || !site.payment.account_no || !site.payment.account_holder) return { ok: false, message: "무통장입금 계좌(은행·계좌번호·예금주)를 입력해 주세요." };
+  if (!(site.payment.due_days >= 1 && site.payment.due_days <= 14)) return { ok: false, message: "입금 기한은 1~14일 사이로 입력해 주세요." };
   if (site.logo_url && !/^(\/|https:\/\/)/.test(site.logo_url)) return { ok: false, message: "로고 이미지 경로는 / 또는 https:// 로 시작해야 합니다." };
   if (!/^#[0-9A-F]{6}$/.test(site.brand_color ?? "")) return { ok: false, message: "브랜드 포인트 컬러는 #FF4D00 처럼 # 뒤 6자리로 입력해 주세요." };
   const keywords = str(f, "keywords").split(/[,\n]/).map((s) => s.trim()).filter(Boolean);

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { SignupForm } from "@/components/account/auth-forms";
+import { getAuthUser } from "@/lib/auth/customer";
 
 export const metadata: Metadata = { title: "회원가입", robots: { index: false } };
 
-export default function Page() {
+export default async function Page() {
+  if (await getAuthUser()) redirect("/mypage");
   return (
     <div className="container-x max-w-md py-12 md:py-20">
       <p className="eyebrow text-center">JOIN</p>

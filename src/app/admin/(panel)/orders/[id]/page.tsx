@@ -24,6 +24,9 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
     ["주소", `(${o.zipcode}) ${o.address1} ${o.address2}`],
     ["배송 메모", o.delivery_memo ?? "-"],
     ["결제수단", o.payment_method ?? "-"],
+    ["입금자명", o.depositor_name ?? "-"],
+    ["입금 기한", o.payment_due_at ? formatDateTime(o.payment_due_at) : "-"],
+    ["회원", o.user_id ? "회원 주문" : "비회원 주문"],
   ];
   return (
     <>
