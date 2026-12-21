@@ -11,7 +11,7 @@ import { categoryShortcuts as defaultShortcuts } from "@/data/mock/content";
 import { getCustomer } from "@/lib/auth/customer";
 import { randomInt } from "node:crypto";
 import { COLORS } from "@/data/mock/products";
-import { calcShippingFee, isValidPhone } from "@/lib/format";
+import { calcShippingFee, DEFAULT_COLOR, isValidPhone } from "@/lib/format";
 
 /* ───────── 카탈로그: DB 행을 읽어 메모리 인덱스로 조회 (요청당 1회 구성) ───────── */
 const getCatalog = cache(async () => createCatalog(await loadCatalogData()));
@@ -170,7 +170,7 @@ export const supabaseOrderRepository: OrderRepository = {
       const o = v.options as Record<string, string>;
       items.push({
         product_id: p.id, variant_id: v.id, brand_name: bById.get(p.brand_id) ?? "", product_name: p.name,
-        option_label: [o.color ? COLORS[o.color]?.label ?? o.color : null, o.size].filter(Boolean).join(" / "),
+        option_label: [o.color && o.color !== DEFAULT_COLOR ? COLORS[o.color]?.label ?? o.color : null, o.size].filter(Boolean).join(" / "),
         thumbnail_url: p.thumbnail_url, unit_price: unit, quantity: qty,
       });
     }

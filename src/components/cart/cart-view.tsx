@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Modal } from "@/components/ui/sheet";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
-import { calcShippingFee, formatPrice } from "@/lib/format";
+import { calcShippingFee, DEFAULT_COLOR, formatPrice, optionText } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export function useCartTotals(lines: CartLine[], shipping: SiteSettings["shipping"]) {
@@ -132,8 +132,8 @@ export function CartView({ shipping }: { shipping: SiteSettings["shipping"] }) {
                   </Link>
                   <button onClick={() => remove([l.key])} aria-label="삭제" className="-mt-1 -mr-1 inline-flex size-8 shrink-0 items-center justify-center text-warmgrey"><X className="size-4" /></button>
                 </div>
-                <p className="mt-1 text-xs text-warmgrey">{l.colorLabel} / {l.size}</p>
-                <button onClick={() => setEditing(l)} className="mt-1 text-xs underline underline-offset-2">옵션 변경</button>
+                <p className="mt-1 text-xs text-warmgrey">{optionText(l.color, l.colorLabel, l.size)}</p>
+                {!(l.color === DEFAULT_COLOR && l.size === "FREE") && <button onClick={() => setEditing(l)} className="mt-1 text-xs underline underline-offset-2">옵션 변경</button>}
                 <div className="mt-3 flex items-end justify-between">
                   <div className="flex h-8 items-center border border-line">
                     <button onClick={() => setQuantity(l.key, l.quantity - 1)} disabled={l.quantity <= 1} aria-label="수량 감소" className="inline-flex size-8 items-center justify-center"><Minus className="size-3" /></button>

@@ -32,3 +32,11 @@ export function calcShippingFee(amount: number, rule: { base_fee: number; free_t
   if (amount <= 0) return 0;
   return amount >= rule.free_threshold ? 0 : rule.base_fee;
 }
+
+/** 색상이 하나뿐인 상품의 자리표시 색상값. 화면에는 색상을 보여주지 않는다. */
+export const DEFAULT_COLOR = "default";
+
+/** 장바구니·주문서의 옵션 문구. 자리표시 색상("기본")은 빼고 보여준다. */
+export function optionText(color: string, colorLabel: string, size: string): string {
+  return [color === DEFAULT_COLOR ? null : colorLabel, size].filter(Boolean).join(" / ");
+}
