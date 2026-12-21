@@ -13,7 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Field, Input, Select } from "@/components/ui/input";
 import { AddressFields } from "@/components/form/address-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
-import { formatPhone, formatPrice, isValidPhone } from "@/lib/format";
+import { formatPhone, formatPrice, isValidPhone, optionText } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Summary, useCartTotals } from "./cart-view";
 
@@ -77,7 +77,7 @@ export function CheckoutForm({ shipping, bank, user, addresses, coupons }: { shi
                 <div className="min-w-0 flex-1 text-sm">
                   <p className="text-xs font-semibold">{l.brand}</p>
                   <p className="truncate">{l.name}</p>
-                  <p className="text-xs text-warmgrey">{l.colorLabel} / {l.size} · {l.quantity}개</p>
+                  <p className="text-xs text-warmgrey">{optionText(l.color, l.colorLabel, l.size)} · {l.quantity}개</p>
                 </div>
                 <span className="text-sm font-semibold">{formatPrice(l.unitPrice * l.quantity)}</span>
               </li>

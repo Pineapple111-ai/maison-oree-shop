@@ -144,7 +144,7 @@ export function ProductView({ product, shipping }: { product: ProductDetail; shi
 
   const options = (
     <div className="space-y-6">
-      {colorOpt && (
+      {colorOpt && !singleColor && (
         <fieldset>
           <legend className="mb-2.5 text-[13px]">
             <span className="font-medium">{colorOpt.label}</span>
@@ -194,7 +194,7 @@ export function ProductView({ product, shipping }: { product: ProductDetail; shi
           </div>
         </fieldset>
       )}
-      {!color && colorOpt && !p.is_sold_out && <p className="text-xs text-warmgrey">색상을 고른 뒤 사이즈를 누르면 아래에 추가됩니다. 여러 색상·사이즈를 함께 담을 수 있습니다.</p>}
+      {!color && colorOpt && !singleColor && !p.is_sold_out && <p className="text-xs text-warmgrey">색상을 고른 뒤 사이즈를 누르면 아래에 추가됩니다. 여러 색상·사이즈를 함께 담을 수 있습니다.</p>}
       {selections.length > 0 && (
         <ul className="space-y-2" aria-label="선택한 옵션">
           {selections.map((x) => {
@@ -202,7 +202,7 @@ export function ProductView({ product, shipping }: { product: ProductDetail; shi
             return (
               <li key={x.variantId} className="bg-ivory p-3.5">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="text-[13px]">{colorLabel(x.color)}{!singleSize && ` / ${x.size}`}{stock <= 3 && <span className="ml-2 text-xs text-sale">{stock}개 남음</span>}</p>
+                  <p className="text-[13px]">{[singleColor ? null : colorLabel(x.color), singleSize ? null : x.size].filter(Boolean).join(" / ") || p.name}{stock <= 3 && <span className="ml-2 text-xs text-sale">{stock}개 남음</span>}</p>
                   <button onClick={() => removeSel(x.variantId)} aria-label="옵션 삭제" className="-mt-1 -mr-1 inline-flex size-7 items-center justify-center text-warmgrey"><X className="size-4" /></button>
                 </div>
                 <div className="mt-2 flex items-center justify-between">
