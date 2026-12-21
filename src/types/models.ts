@@ -412,6 +412,15 @@ export interface SiteSettings {
   };
   /** 브랜드 포인트 컬러 (#RRGGBB). SALE 배지·할인율·강조에만 사용 */
   brand_color?: string;
+  /** 브라우저 탭 제목·링크 미리보기(카카오톡 등) 문구와 사진 */
+  seo?: {
+    /** 메인 화면 탭 제목. 비우면 "쇼핑몰 이름 | 프리미엄 패션 편집숍" */
+    title: string;
+    /** 링크 미리보기·검색 결과에 나오는 설명 */
+    description: string;
+    /** 링크 미리보기 사진 (가로 1200 × 세로 630 권장) */
+    og_image_url: string;
+  };
 }
 
 /* ───────────── 목록 조회 ───────────── */
