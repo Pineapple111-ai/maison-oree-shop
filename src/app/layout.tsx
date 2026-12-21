@@ -22,12 +22,18 @@ const jost = Jost({
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await content.getSiteSettings();
+  // 관리자 > 사이트 설정 > "링크 미리보기 · 탭 제목"에서 바꿀 수 있습니다. 비워 두면 아래 기본 문구를 씁니다.
+  const title = s.seo?.title || `${s.site_name} | 프리미엄 패션 편집숍`;
+  const description = s.seo?.description || `${s.site_name_ko} — 엄선된 프리미엄 브랜드의 의류, 가방, 신발, 액세서리를 만나보세요.`;
+  const ogImage = s.seo?.og_image_url
+    ? { url: s.seo.og_image_url }
+    : { url: "/images/site/og-luxe.jpg", width: 1200, height: 630 };
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: `${s.site_name} | 프리미엄 패션 편집숍`, template: `%s | ${s.site_name}` },
-    description: `${s.site_name_ko} — 엄선된 프리미엄 브랜드의 의류, 가방, 신발, 액세서리를 만나보세요.`,
+    title: { default: title, template: `%s | ${s.site_name}` },
+    description,
     applicationName: s.site_name,
-    openGraph: { type: "website", siteName: s.site_name, locale: "ko_KR", images: [{ url: "/images/site/og-luxe.jpg", width: 1200, height: 630 }] },
+    openGraph: { type: "website", siteName: s.site_name, locale: "ko_KR", images: [ogImage] },
     twitter: { card: "summary_large_image" },
     alternates: { canonical: "/" },
     formatDetection: { telephone: false },

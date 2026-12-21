@@ -5,6 +5,7 @@ import { categoryShortcuts as defaultShortcuts, popularKeywords as defaultKeywor
 import type { SiteSettings } from "@/types/models";
 import { Card, F, PageHeader, inputCls, textareaCls } from "@/components/admin/ui";
 import { AdminForm, SubmitButton } from "@/components/admin/admin-form";
+import { ImageField } from "@/components/admin/image-field";
 import { saveSettings } from "./actions";
 
 export const metadata: Metadata = { title: "사이트 설정" };
@@ -14,7 +15,7 @@ export default async function SettingsPage() {
   const { data } = await db.from("site_settings").select("*");
   const get = <T,>(k: string, d: T): T => ((data ?? []).find((r) => r.key === k)?.value as T) ?? d;
   const saved = get<Partial<SiteSettings>>("site", {});
-  const s = { ...defaults, ...saved, payment: { ...defaults.payment, ...saved.payment } } as SiteSettings;
+  const s = { ...defaults, ...saved, payment: { ...defaults.payment, ...saved.payment }, seo: { ...defaults.seo!, ...saved.seo } } as SiteSettings;
   const keywords = get<string[]>("popular_keywords", defaultKeywords);
   const shortcuts = get("category_shortcuts", defaultShortcuts);
   const t = (name: string, label: string, value: string | number, hint?: string) => (
@@ -32,6 +33,20 @@ export default async function SettingsPage() {
             {t("logo_url", "로고 이미지 경로", s.logo_url ?? "", "기본: /images/brand/logo-black.svg · 비워두면 쇼핑몰 이름(영문)을 굵은 글자 로고로 표시합니다.")}
             {t("brand_color", "브랜드 포인트 컬러", s.brand_color ?? "#FF4D00", "#RRGGBB 형식. SALE 배지·할인율·강조 표시에만 쓰입니다.")}
           </div>
+        </Card>
+        <Card title="링크 미리보기 · 탭 제목" desc="카카오톡·문자 등으로 쇼핑몰 링크를 보낼 때 뜨는 제목·설명·사진과, 브라우저 탭에 뜨는 제목입니다. 비워 두면 기본 문구를 씁니다.">
+          <div className="grid gap-4 md:grid-cols-2">
+            <F label="탭 제목 · 미리보기 제목 (메인 화면)" hint={`비우면: ${s.site_name} | 프리미엄 패션 편집숍 · 60자 이내. 상품·카테고리 화면은 "화면 이름 | ${s.site_name}"으로 자동 표시됩니다.`}>
+              <input name="seo_title" defaultValue={s.seo?.title ?? ""} maxLength={60} placeholder={`${s.site_name} | 프리미엄 패션 편집숍`} className={inputCls} />
+            </F>
+            <F label="미리보기 설명" hint="링크 미리보기와 검색 결과에 나오는 한두 줄 소개 · 160자 이내">
+              <textarea name="seo_description" defaultValue={s.seo?.description ?? ""} maxLength={160} placeholder={`${s.site_name_ko} — 엄선된 프리미엄 브랜드의 의류, 가방, 신발, 액세서리를 만나보세요.`} className={textareaCls + " min-h-20"} />
+            </F>
+          </div>
+          <div className="mt-4">
+            <ImageField name="og_image_url" folder="site" defaultValue={s.seo?.og_image_url} label="미리보기 사진 (가로 1200 × 세로 630 권장 · 비우면 기본 사진)" />
+          </div>
+          <p className="mt-3 text-[12px] text-warmgrey">카카오톡은 미리보기를 한동안 저장해 두기 때문에, 바꾼 뒤에도 예전 모습이 보이면 카카오 개발자 사이트의 &quot;공유 디버거&quot;에서 주소를 넣고 초기화하면 바로 바뀝니다.</p>
         </Card>
         <Card title="고객센터">
           <div className="grid gap-4 md:grid-cols-3">

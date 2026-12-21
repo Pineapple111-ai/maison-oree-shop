@@ -72,7 +72,7 @@ const inquiriesByProduct = unstable_cache(
 
 async function getSiteSettings(): Promise<SiteSettings> {
   const s = await getSetting<Partial<SiteSettings>>("site", defaultSettings);
-  return { ...defaultSettings, ...s, cs: { ...defaultSettings.cs, ...s.cs }, shipping: { ...defaultSettings.shipping, ...s.shipping }, business: { ...defaultSettings.business, ...s.business }, payment: { ...defaultSettings.payment, ...s.payment } };
+  return { ...defaultSettings, ...s, cs: { ...defaultSettings.cs, ...s.cs }, shipping: { ...defaultSettings.shipping, ...s.shipping }, business: { ...defaultSettings.business, ...s.business }, payment: { ...defaultSettings.payment, ...s.payment }, seo: { ...defaultSettings.seo!, ...s.seo } };
 }
 
 export const supabaseContentRepository: ContentRepository = {

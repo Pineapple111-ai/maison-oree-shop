@@ -11,6 +11,7 @@ export const siteSettings: SiteSettings = {
   logo_url: "/images/brand/logo-black.svg",
   tagline: "Curated Luxury, Considered Living",
   brand_color: "#FF4D00",
+  seo: { title: "", description: "", og_image_url: "" },
   cs: {
     phone: "1600-0000",
     email: "help@example.com",
