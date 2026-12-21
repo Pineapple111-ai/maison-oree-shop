@@ -37,6 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: { card: "summary_large_image" },
     alternates: { canonical: "/" },
     formatDetection: { telephone: false },
+    // 네이버 서치어드바이저 소유 확인 (HTML 태그 방식)
+    verification: { other: { "naver-site-verification": "915c426383ab617324270ceb452dd4c077a1bcfa" } },
   };
 }
 
